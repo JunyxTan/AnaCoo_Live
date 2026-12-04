@@ -27,7 +27,7 @@ test("website updates address, number, Google Maps, dates and Singapore-only pri
   assert.match(html,/Blk 838 Yishun Street 81, Singapore 760838/);
   const mapQuery = encodeURIComponent("Blk 838 Yishun Street 81, Singapore 760838");
   assert.ok(html.includes('href="https://maps.app.goo.gl/7mgkJyC14zxMSuup9"'));
-  assert.ok(html.includes('src="https://www.google.com/maps?q=' + mapQuery + '&amp;z=18&amp;output=embed"'));
+  assert.ok(html.includes('src="https://www.google.com/maps?q=' + mapQuery + '&amp;z=17&amp;output=embed"'));
   assert.doesNotMatch(html, /Ang Mo Kio|560536|1\.3745%2C103\.8541|u8zYBiL8jD2Awq9P8/);
   assert.match(html,/https:\/\/wa\.me\/6587857890/);
   assert.match(html,/var WA = "6587857890"/);
