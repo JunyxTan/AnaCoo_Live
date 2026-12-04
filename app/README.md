@@ -1,7 +1,6 @@
 # AnaCoo Tailor — appointment book
 
-An offline-first internal app for AnaCoo Tailor (Blk 536, Ang Mo Kio Avenue 10,
-Singapore 560536). The Johor Bahru location is closed. Customers request appointments
+An offline-first internal app for AnaCoo Tailor (Blk 838 Yishun Street 81, Singapore 760838). The Johor Bahru location is closed. Customers request appointments
 over WhatsApp on [anacoo.com](https://anacoo.com), and this app turns those
 messages into scheduled work and reminds the tailor before each one.
 

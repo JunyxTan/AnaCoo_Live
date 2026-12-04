@@ -31,7 +31,7 @@ class MessageTemplates {
       'confirm':
           'Hi {name}, your appointment with AnaCoo Tailor is confirmed 🙂\n\n'
           '📅 {date}\n⏰ {time}\n🧵 {service}\n\n'
-          'Blk 536, Ang Mo Kio Avenue 10, Singapore 560536. See you then!',
+          'Blk 838 Yishun Street 81, Singapore 760838. See you then!',
       'ready':
           'Hi {name}, your {service} is ready for collection ✨\n\n'
           'Total: {price}\n'
@@ -45,7 +45,7 @@ class MessageTemplates {
       'confirm':
           '你好 {name}，你在 AnaCoo Tailor 的预约已确认 🙂\n\n'
           '📅 {date}\n⏰ {time}\n🧵 {service}\n\n'
-          'Blk 536, Ang Mo Kio Avenue 10, Singapore 560536。到时见！',
+          'Blk 838 Yishun Street 81, Singapore 760838。到时见！',
       'ready':
           '你好 {name}，你的「{service}」已完成，可以来取件了 ✨\n\n'
           '总额：{price}\n'
@@ -59,7 +59,7 @@ class MessageTemplates {
       'confirm':
           'Hai {name}, temu janji anda dengan AnaCoo Tailor telah disahkan 🙂\n\n'
           '📅 {date}\n⏰ {time}\n🧵 {service}\n\n'
-          'Blk 536, Ang Mo Kio Avenue 10, Singapore 560536. Jumpa nanti!',
+          'Blk 838 Yishun Street 81, Singapore 760838. Jumpa nanti!',
       'ready':
           'Hai {name}, {service} anda sudah siap untuk diambil ✨\n\n'
           'Jumlah: {price}\n'
@@ -73,7 +73,7 @@ class MessageTemplates {
       'confirm':
           'Chào {name}, lịch hẹn của bạn tại AnaCoo Tailor đã được xác nhận 🙂\n\n'
           '📅 {date}\n⏰ {time}\n🧵 {service}\n\n'
-          'Blk 536, Ang Mo Kio Avenue 10, Singapore 560536. Hẹn gặp bạn!',
+          'Blk 838 Yishun Street 81, Singapore 760838. Hẹn gặp bạn!',
       'ready':
           'Chào {name}, {service} của bạn đã xong, mời bạn đến lấy ✨\n\n'
           'Tổng cộng: {price}\n'
