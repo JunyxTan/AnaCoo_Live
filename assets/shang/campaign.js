@@ -120,7 +120,7 @@
         </div>
         </div><figcaption>
         <span class="visual-note" data-en="AI illustration" data-zh="AI 款式示意图" data-ms="Pratonton AI">AI illustration</span>
-        <a href="https://www.instagram.com/shang202400/reel/DhCy6A4TJMb/" rel="noopener noreferrer" target="_blank"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="10"/>
+        <a href="https://www.instagram.com/reel/DEWbgCQvG3F/?lqvp=M2h5ZWJvbWRqZjdq" rel="noopener noreferrer" target="_blank"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="10"/>
         <path d="M10 8l6 4-6 4z" fill="currentColor" /></svg><span  data-en="Watch SHANG’s Reel" data-zh="观看裳 SHANG 短片" data-ms="Tonton Reel SHANG">Watch SHANG’s Reel</span></a></figcaption></figure>
         </div>
         <div id="popup" class="silkEvent">
@@ -181,22 +181,21 @@
     dialog.setAttribute('aria-describedby', 'popCopy relocationText');
 
     const folds = [...document.querySelectorAll('#shang .weaves details')];
-    const visuals=[
-     ['DhC0S6nzH5A','Lilac floral silk cheongsam','淡紫花卉真丝旗袍','Cheongsam sutera ungu muda'],
-     ['DhCy6A4TJMb','Burgundy embroidered Xiangyun silk waistcoat','酒红色刺绣香云纱马甲','Ves sutera Xiangyun bersulam merah hati'],
-     ['DhCzHvEzbV1','Jade green Song brocade cape jacket','翡翠绿宋锦披肩外套','Jaket brokat Song hijau jed']
+    // Use the image index for translations. All three looks share the same Reel.
+    const descriptions = [
+      { en:'Lilac floral silk cheongsam', zh:'淡紫花卉真丝旗袍', ms:'Cheongsam sutera ungu muda' },
+      { en:'Burgundy embroidered Xiangyun silk waistcoat', zh:'酒红色刺绣香云纱马甲', ms:'Ves sutera Xiangyun bersulam merah hati' },
+      { en:'Jade green Song brocade cape jacket', zh:'翡翠绿宋锦披肩外套', ms:'Jaket brokat Song hijau jed' }
     ];
-    // Keep image positions and Reel links independent of the display order.
     let look = Number(folds.find(el => el.open).dataset.look);
     function switchProduct(n){
       look=n;
       const arch=document.querySelector('.silkArch'),img=arch.querySelector(n===0?'.dressPreview':'.others'),lang=document.documentElement.lang;
       arch.dataset.look=String(n);
-      img.alt=visuals[n][lang==='zh'?2:lang==='ms'?3:1];
+      img.alt = descriptions[n][lang] || descriptions[n].en;
       arch.style.setProperty('--offset',[0,-33.333333333,-66.666666666][n]+'%');
       const note = document.querySelector('.visual-note');
       note.textContent = n===0 ? ({zh:'真丝旗袍 · AI 示意图',ms:'Cheongsam sutera · Pratonton AI',en:'Silk cheongsam · AI illustration'})[lang] : note.dataset[lang];
-      document.querySelector('.silkLook a').href='https://www.instagram.com/shang202400/reel/'+visuals[n][0]+'/';
     }
     folds.forEach(el=>el.addEventListener('toggle',()=>{
      if(!el.open)return;

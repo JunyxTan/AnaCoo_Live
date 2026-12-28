@@ -89,20 +89,27 @@ test("SHANG feature and notice share the booth dates, directions and translated 
     assert.ok(js.split(phrase).length >= 3, phrase);
   }
   assert.equal((js.match(/<details name="fabric"/g) || []).length, 3);
-  for (const reel of ["DhC0S6nzH5A", "DhCy6A4TJMb", "DhCzHvEzbV1"]) {
-    assert.ok(js.includes("'" + reel + "'"));
-  }
   assert.ok(js.includes("AI illustration"));
 });
 
-test("Xiangyun silk leads the notice and opens with the waistcoat and matching Reel", () => {
+test("All SHANG fabrics share the supplied Instagram Reel", () => {
+  const js = fs.readFileSync(path.join(__dirname, "../assets/shang/campaign.js"), "utf8");
+  const reel = "https://www.instagram.com/reel/DEWbgCQvG3F/?lqvp=M2h5ZWJvbWRqZjdq";
+  assert.ok(js.includes('href="' + reel + '"'));
+  assert.equal(js.split("instagram.com/").length - 1, 1);
+  const switcher = js.slice(js.indexOf("function switchProduct("), js.indexOf("folds.forEach(el=>"));
+  assert.ok(switcher.includes("img.alt"));
+  assert.doesNotMatch(switcher, /href/);
+});
+
+test("Xiangyun silk leads the notice and opens with the waistcoat", () => {
   const js = fs.readFileSync(path.join(__dirname, "../assets/shang/campaign.js"), "utf8");
   const fabrics = [...js.matchAll(/<details name="fabric" data-look="(\d)"( open)?>\s*<summary><span\s+data-en="([^"]+)"/g)];
   assert.deepEqual(fabrics.map(m => [m[3], m[1], Boolean(m[2])]), [
     ["Xiangyun silk", "1", true], ["Mulberry silk", "0", false], ["Song brocade", "2", false]
   ]);
   for (const phrase of ["Discover Xiangyun silk, mulberry silk", "香云纱、桑蚕丝", "Kenali sutera Xiangyun, sutera mulberi",
-    'class="silkArch" data-look="1"', 'reel/DhCy6A4TJMb/', 'alt="Burgundy embroidered Xiangyun silk waistcoat"']) {
+    'class="silkArch" data-look="1"', 'alt="Burgundy embroidered Xiangyun silk waistcoat"']) {
     assert.ok(js.includes(phrase), phrase);
   }
 });
