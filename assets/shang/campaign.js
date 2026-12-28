@@ -11,7 +11,7 @@
   function mount() {
     const sheet = document.createElement('link');
     sheet.rel = 'stylesheet';
-    sheet.href = 'assets/shang/style.css?v=bloom7';
+    sheet.href = 'assets/shang/style.css?v=gold9';
     document.head.appendChild(sheet);
 
     document.querySelectorAll('.nav-links, #mobileMenu .wrap').forEach(nav => {
@@ -117,6 +117,7 @@
         <div class="silkWindow">
           <img class="dressPreview" src="assets/shang/cheongsam.webp" width="1086" height="1448" alt="Lilac floral silk cheongsam">
           <img class="others" src="assets/shang/shang-products.webp" width="1881" height="836" fetchpriority="high" alt="Burgundy embroidered Xiangyun silk waistcoat">
+          <span class="silkGlitter" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
         </div>
         </div><figcaption>
         <span class="visual-note" data-en="AI illustration" data-zh="AI 款式示意图" data-ms="Pratonton AI">AI illustration</span>
