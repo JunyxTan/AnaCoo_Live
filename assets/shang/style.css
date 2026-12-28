@@ -161,9 +161,11 @@ body.newsOpen{overflow:hidden}
   background:var(--branch) center/contain no-repeat;aspect-ratio:1;
   filter:drop-shadow(0 3px 3px #43152333);
 }
-.silkLook::before { bottom:50px;left:-23%;width:38%;transform:rotate(170deg) }
+/* Keep the tips over the frame and clear of the widest sleeves. Position both
+   from the arch width so a wrapped caption cannot raise the lower branch. */
+.silkLook::before { top:0;margin-top:105%;left:-23.5%;width:33%;transform:rotate(170deg) }
 .silkLook::after {
-  top:0;right:-33%;width:56%;transform:translateY(-26%);
+  top:0;left:89%;width:44%;transform:translateY(-30%);
   mask-image:linear-gradient(45deg,#000 85%,transparent 99%);
 }
 .silkLook figcaption{margin-top:25px}
@@ -175,7 +177,7 @@ body.newsOpen{overflow:hidden}
 #vacationTitle .joinType{color:#ebc88c}
 #vacationTitle .sealType{background:#ffe7b3;color:#742039;outline-color:#9e6436;box-shadow:0 0 0 1px #f2d59e}
 #vacationAnnouncement .eventTag{color:#ffdfaa}
-@media(min-width:741px) and (max-width:1120px){.silkLook::before{width:32%;left:-17%}}
+@media(min-width:741px) and (max-width:1120px){.silkLook::before{width:28%;left:-19%}}
 @media(max-width:740px){
 .shangBrand{font-size:clamp(1.31rem,5.7vw,1.96rem);margin:3px 0 24px}
 #silkTitle{margin:0}
@@ -183,7 +185,7 @@ body.newsOpen{overflow:hidden}
 .silks .weaves{grid-row:4;margin-top:0}
 .silkArch:before{inset:-8px}
 .silkLook:before{display:none}
-.silkLook::after{right:-25%;width:48%;transform:translateY(-30%)}
+.silkLook::after{width:40%}
 .silkLook figcaption{margin-top:15px}
 #vacationAnnouncement #vacationTitle{font-size:clamp(1.25rem,6.3vw,2.2rem)}
 .campaign:before,.campaign:after{width:15%}
