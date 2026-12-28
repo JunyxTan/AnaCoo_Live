@@ -37,6 +37,11 @@
 .silkWindow{overflow:hidden;background:#faf2e9;box-shadow:0 20px 40px -32px #673a22}
 .silkWindow img{position:absolute;top:50%;left:0;width:100%;height:auto;max-width:none;transform:translateY(-50%)}
 .silkWindow .others{width:300%;transform:translate(var(--offset),-50%)}
+/* The jacket sits 18px left and 2px high in its 627 × 836 panel. */
+.silkArch[data-look="2"] .others {
+  left: calc(100% * 18 / 627);
+  top: calc(50% + 100% * 2 / 836);
+}
 .silkArch::after{content:"";border:1px solid #ad743a;pointer-events:none}
 .silkLook figcaption{text-align:center;margin-top:20px;font-size:.9rem;line-height:1.4;color:var(--wine)}
 .silkLook a{display:inline-flex;gap:8px;align-items:center;color:inherit}

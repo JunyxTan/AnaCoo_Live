@@ -11,7 +11,7 @@
   function mount() {
     const sheet = document.createElement('link');
     sheet.rel = 'stylesheet';
-    sheet.href = 'assets/shang/style.css?v=plum3';
+    sheet.href = 'assets/shang/style.css?v=jade4';
     document.head.appendChild(sheet);
 
     document.querySelectorAll('.nav-links, #mobileMenu .wrap').forEach(nav => {
