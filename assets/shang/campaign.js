@@ -11,7 +11,7 @@
   function mount() {
     const sheet = document.createElement('link');
     sheet.rel = 'stylesheet';
-    sheet.href = 'assets/shang/style.css';
+    sheet.href = 'assets/shang/style.css?v=arch2';
     document.head.appendChild(sheet);
 
     document.querySelectorAll('.nav-links, #mobileMenu .wrap').forEach(nav => {
@@ -82,8 +82,10 @@
         </div>
         <figure class="silkLook">
         <div class="silkArch" data-look="1" style="--offset:-33.333333333%">
-        <img class="dressPreview" src="assets/shang/cheongsam.webp" width="1086" height="1448" alt="Lilac floral silk cheongsam">
-        <img class="others" src="assets/shang/shang-products.webp" width="1881" height="836" fetchpriority="high" alt="Burgundy embroidered Xiangyun silk waistcoat">
+        <div class="silkWindow">
+          <img class="dressPreview" src="assets/shang/cheongsam.webp" width="1086" height="1448" alt="Lilac floral silk cheongsam">
+          <img class="others" src="assets/shang/shang-products.webp" width="1881" height="836" fetchpriority="high" alt="Burgundy embroidered Xiangyun silk waistcoat">
+        </div>
         </div><figcaption>
         <span class="visual-note" data-en="AI illustration" data-zh="AI 款式示意图" data-ms="Pratonton AI">AI illustration</span>
         <a href="https://www.instagram.com/shang202400/reel/DhCy6A4TJMb/" rel="noopener noreferrer" target="_blank"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="10"/>

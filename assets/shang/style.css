@@ -31,9 +31,13 @@
 :lang(zh) .weaves summary{font-size:1.48rem;line-height:1.35}
 .weaves details p{margin:-3px 0 17px;max-width:49ch;font:400 1.05rem/1.55 var(--sans);color:#574738;padding:0}
 .silkLook{width:clamp(275px,39vh,360px);max-width:92%;margin:9px auto 0;position:relative}
-.silkArch{position:relative;aspect-ratio:307/411;border-radius:50% 50% 0 0 / 37.3% 37.3% 0 0;box-shadow:0 20px 40px -32px #673a22}
-.silkArch img{display:block;width:100%;height:100%;border-radius:inherit;object-fit:cover}
-.silkArch::after{content:"";position:absolute;inset:-9px;border:1px solid #b58b56;border-radius:inherit}
+/* Clip the garment and its background together at the inner gold line. */
+.silkArch{--frame-inset:-9px;position:relative;aspect-ratio:307/411;border-radius:50% 50% 0 0 / 37.3% 37.3% 0 0;isolation:isolate}
+.silkWindow,.silkArch::after{position:absolute;inset:var(--frame-inset);border-radius:inherit}
+.silkWindow{overflow:hidden;background:#faf2e9;box-shadow:0 20px 40px -32px #673a22}
+.silkWindow img{position:absolute;top:50%;left:0;width:100%;height:auto;max-width:none;transform:translateY(-50%)}
+.silkWindow .others{width:300%;transform:translate(var(--offset),-50%)}
+.silkArch::after{content:"";border:1px solid #ad743a;pointer-events:none}
 .silkLook figcaption{text-align:center;margin-top:20px;font-size:.9rem;line-height:1.4;color:var(--wine)}
 .silkLook a{display:inline-flex;gap:8px;align-items:center;color:inherit}
 .silkLook a:hover{text-decoration:underline;text-underline-offset:4px}
@@ -57,7 +61,7 @@
 #silkTitle em{display:block;font-size:1.23em}
 :lang(zh) #silkTitle{max-width:2.3em;font-size:clamp(2.3rem,10vw,3.4rem)}
 .silkLook{grid-column:2;grid-row:2;width:min(36vw,180px);margin:5px 6px 2px 0;max-width:none}
-.silkArch:after{inset:-5px}.silkLook figcaption{margin-top:12px;font-size:.81rem}.silkLook a{gap:4px}
+.silkArch{--frame-inset:-5px}.silkLook figcaption{margin-top:12px;font-size:.81rem}.silkLook a{gap:4px}
 .weaves{grid-column:1/3;grid-row:3;margin-top:20px}.weaves summary{font-size:1.55rem;padding:12px 0;gap:12px}
 .weaves details p{font-size:1rem;margin:-1px 0 14px;line-height:1.46;max-width:none}
 .silkEventInner{padding:21px 0;gap:10px}
@@ -77,9 +81,6 @@
 .mobile-menu.open{display:block!important}
 }
 .mobile-menu.open{max-height:calc(100dvh - var(--nav-h));overflow-y:auto}
-.silkArch{background:#faf2e9;isolation:isolate}
-.silkArch img{position:absolute;inset:0;object-fit:fill;max-width:none;width:300%;height:100%;border-radius:0;transform:translateX(var(--offset,0%));clip-path:inset(0 calc(66.6667% + var(--offset,0%)) 0 calc(-1 * var(--offset,0%)) round 16.6667% 16.6667% 0 0 / 37.3% 37.3% 0 0)}
-.silkArch:after{pointer-events:none}
 .visual-note{color:var(--copper);font-size:.8rem;display:block;margin-bottom:4px}
 #showNews{width:38px;height:40px;display:grid;place-content:center;color:var(--ink);background:none;border:0;cursor:pointer}
 .nav-right{gap:12px}
@@ -124,12 +125,10 @@ body.newsOpen{overflow:hidden}
 }
 @media(max-width:370px){header .wrap{padding-inline:8px}.nav-right{gap:1px}.nav-right .lang button{padding-inline:6px}.menu-btn{width:37px}.newsButtons{gap:10px}}
 @media(prefers-color-scheme:dark){.visual-note{color:#e5d5c4}}
-.silkArch .dressPreview{display:none;transform:none;clip-path:none;width:100%;height:100%;border-radius:inherit}
+.silkArch .dressPreview{display:none}
 .silkArch[data-look="0"] .dressPreview{display:block}
 .silkArch[data-look="0"] .others{display:none}
-.silkArch .others{clip-path:inset(0 calc(66.6666667% + var(--offset,0%)) 0 calc(-1 * var(--offset,0%)) round 50% 50% 0 0 / 37.3% 37.3% 0 0)}
 .silkLayout{overflow-anchor:none}
-
 /* Lunar New Year | plum blossom and gold thread */
 .silks{--claret:#781c34;--gilt:#ab7a3b;--branch:url(plum-blossom.webp)}
 .silkLayout{position:relative}
@@ -150,7 +149,6 @@ body.newsOpen{overflow:hidden}
 .silks .weaves details[open] summary{color:var(--claret);font-weight:500}
 .boothSprig{position:absolute;z-index:1;pointer-events:none;top:-1px;right:calc((100% - 100vw) / 2);background:var(--branch) top right/contain no-repeat;width:clamp(185px,19vw,330px);aspect-ratio:1;filter:drop-shadow(1px 4px 3px #60341319)}
 .silkArch:before{content:'';position:absolute;inset:-14px;border:1px solid #caac7a99;border-radius:inherit;pointer-events:none}
-.silkArch:after{border-color:#ad743a}
 .silkLook::before{content:'';position:absolute;z-index:1;pointer-events:none;background:var(--branch) center/contain no-repeat;width:38%;aspect-ratio:1;bottom:50px;left:-23%;transform:rotate(170deg);filter:drop-shadow(0 4px 4px #60341313)}
 .silkLook figcaption{margin-top:25px}
 .shangNav:before{content:'';display:inline-block;width:21px;height:21px;margin-right:6px;background:url(plum-blossom.webp) 70% 11% / 340% auto no-repeat;vertical-align:middle;clip-path:circle(48%);transform:translateY(-2px)}
@@ -185,5 +183,4 @@ body.newsOpen{overflow:hidden}
 @media(min-width:741px) and (max-width:1320px){.boothSprig{width:16vw}}
 @media(max-width:740px){.boothSprig{width:min(21vw,102px)}}
 .shangBrand .acType,.shangBrand .shangType,#vacationTitle .acType,#vacationTitle .shangType{font-family:Silk,Georgia,serif!important}
-
 .silkText .weaves summary:focus-visible{outline:2px solid currentColor;outline-offset:2px}
