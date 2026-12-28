@@ -94,3 +94,15 @@ test("SHANG feature and notice share the booth dates, directions and translated 
   }
   assert.ok(js.includes("AI illustration"));
 });
+
+test("Xiangyun silk leads the notice and opens with the waistcoat and matching Reel", () => {
+  const js = fs.readFileSync(path.join(__dirname, "../assets/shang/campaign.js"), "utf8");
+  const fabrics = [...js.matchAll(/<details name="fabric" data-look="(\d)"( open)?>\s*<summary><span\s+data-en="([^"]+)"/g)];
+  assert.deepEqual(fabrics.map(m => [m[3], m[1], Boolean(m[2])]), [
+    ["Xiangyun silk", "1", true], ["Mulberry silk", "0", false], ["Song brocade", "2", false]
+  ]);
+  for (const phrase of ["Discover Xiangyun silk, mulberry silk", "香云纱、桑蚕丝", "Kenali sutera Xiangyun, sutera mulberi",
+    'class="silkArch" data-look="1"', 'reel/DhCy6A4TJMb/', 'alt="Burgundy embroidered Xiangyun silk waistcoat"']) {
+    assert.ok(js.includes(phrase), phrase);
+  }
+});

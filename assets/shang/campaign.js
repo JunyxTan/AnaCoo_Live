@@ -66,27 +66,27 @@
     <div class="ribbon" aria-hidden="true"><i></i>
         </div>
         <div class="weaves">
-        <details name="fabric" open>
-        <summary><span  data-en="Mulberry silk" data-zh="桑蚕丝" data-ms="Sutera mulberi">Mulberry silk</span><small  data-en="桑蚕丝" data-zh="Mulberry silk" data-ms="桑蚕丝">桑蚕丝</small></summary>
-        <p  data-en="Fine strands reeled together from several cocoons give the silk a soft, natural sheen." data-zh="从多枚蚕茧中抽丝合股，织出柔滑细腻、光泽温润的桑蚕丝。" data-ms="Filamen halus daripada beberapa kepompong digabungkan untuk menghasilkan sutera yang lembut dan berkilau semula jadi.">Fine strands reeled together from several cocoons give the silk a soft, natural sheen.</p>
-        </details>
-        <details name="fabric">
+        <details name="fabric" data-look="1" open>
         <summary><span  data-en="Xiangyun silk" data-zh="香云纱" data-ms="Sutera Xiangyun">Xiangyun silk</span><small  data-en="香云纱" data-zh="Xiangyun silk" data-ms="香云纱">香云纱</small></summary>
         <p  data-en="In Guangdong, artisans dip silk in plant dye, dry it in the sun and use iron-rich river mud to deepen the colour." data-zh="广东匠人以薯莨汁反复浸染、日晒，再用富含铁质的河泥处理，令绸面泛出温润的乌光。" data-ms="Di Guangdong, sutera dicelup dengan pewarna tumbuhan dan dijemur berulang kali. Lumpur sungai yang kaya dengan besi memperdalam warnanya.">In Guangdong, artisans dip silk in plant dye, dry it in the sun and use iron-rich river mud to deepen the colour.</p>
         </details>
-        <details name="fabric">
+        <details name="fabric" data-look="0">
+        <summary><span  data-en="Mulberry silk" data-zh="桑蚕丝" data-ms="Sutera mulberi">Mulberry silk</span><small  data-en="桑蚕丝" data-zh="Mulberry silk" data-ms="桑蚕丝">桑蚕丝</small></summary>
+        <p  data-en="Fine strands reeled together from several cocoons give the silk a soft, natural sheen." data-zh="从多枚蚕茧中抽丝合股，织出柔滑细腻、光泽温润的桑蚕丝。" data-ms="Filamen halus daripada beberapa kepompong digabungkan untuk menghasilkan sutera yang lembut dan berkilau semula jadi.">Fine strands reeled together from several cocoons give the silk a soft, natural sheen.</p>
+        </details>
+        <details name="fabric" data-look="2">
         <summary><span  data-en="Song brocade" data-zh="宋锦" data-ms="Brokat Song">Song brocade</span><small  data-en="宋锦" data-zh="Song brocade" data-ms="宋锦">宋锦</small></summary>
         <p  data-en="Suzhou weavers interlace coloured threads to create intricate motifs in a process of more than 20 steps." data-zh="苏州宋锦从缫丝、染色到织成，历经二十多道工序。彩色经纬丝线交织，织出层次细腻的纹样。" data-ms="Penenun Suzhou menyilangkan benang berwarna untuk membentuk motif halus melalui lebih 20 langkah pembuatan.">Suzhou weavers interlace coloured threads to create intricate motifs in a process of more than 20 steps.</p>
         </details>
         </div>
         </div>
         <figure class="silkLook">
-        <div class="silkArch" data-look="0">
-        <img class="dressPreview" src="assets/shang/cheongsam.webp" width="1086" height="1448" fetchpriority="high" alt="Lilac floral silk cheongsam">
-        <img class="others" src="assets/shang/shang-products.webp" width="1881" height="836" alt="">
+        <div class="silkArch" data-look="1" style="--offset:-33.333333333%">
+        <img class="dressPreview" src="assets/shang/cheongsam.webp" width="1086" height="1448" alt="Lilac floral silk cheongsam">
+        <img class="others" src="assets/shang/shang-products.webp" width="1881" height="836" fetchpriority="high" alt="Burgundy embroidered Xiangyun silk waistcoat">
         </div><figcaption>
         <span class="visual-note" data-en="AI illustration" data-zh="AI 款式示意图" data-ms="Pratonton AI">AI illustration</span>
-        <a href="https://www.instagram.com/shang202400/reel/DhC0S6nzH5A/" rel="noopener noreferrer" target="_blank"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="10"/>
+        <a href="https://www.instagram.com/shang202400/reel/DhCy6A4TJMb/" rel="noopener noreferrer" target="_blank"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="10"/>
         <path d="M10 8l6 4-6 4z" fill="currentColor" /></svg><span  data-en="Watch SHANG’s Reel" data-zh="观看裳 SHANG 短片" data-ms="Tonton Reel SHANG">Watch SHANG’s Reel</span></a></figcaption></figure>
         </div>
         <div id="popup" class="silkEvent">
@@ -128,7 +128,7 @@
         <span class="joinType">×</span>
         <span class="sealType" lang="zh">裳</span>
         <span class="shangType">SHANG</span></h2>
-        <p id="popCopy" data-en="Discover mulberry silk, Xiangyun silk and Song brocade at 裳 SHANG’s pop-up booth." data-zh="诚邀您到裳 SHANG 快闪专柜，近赏桑蚕丝、香云纱与宋锦的独特韵味。" data-ms="Kenali sutera mulberi, sutera Xiangyun dan brokat Song di gerai pop-up 裳 SHANG.">Discover mulberry silk, Xiangyun silk and Song brocade at 裳 SHANG’s pop-up booth.</p><strong  data-en="TANGS at VivoCity" data-zh="怡丰城 TANGS" data-ms="TANGS di VivoCity">TANGS at VivoCity</strong>
+        <p id="popCopy" data-en="Discover Xiangyun silk, mulberry silk and Song brocade at 裳 SHANG’s pop-up booth." data-zh="诚邀您到裳 SHANG 快闪专柜，近赏香云纱、桑蚕丝与宋锦的独特韵味。" data-ms="Kenali sutera Xiangyun, sutera mulberi dan brokat Song di gerai pop-up 裳 SHANG.">Discover Xiangyun silk, mulberry silk and Song brocade at 裳 SHANG’s pop-up booth.</p><strong  data-en="TANGS at VivoCity" data-zh="怡丰城 TANGS" data-ms="TANGS di VivoCity">TANGS at VivoCity</strong>
         <div class="eventDays" data-en="29 Dec 2026 – 18 Feb 2027" data-zh="2026年12月29日至2027年2月18日" data-ms="29 Dis 2026 – 18 Feb 2027">29 Dec 2026 – 18 Feb 2027</div>
         <div class="newsButtons">
         <button type="button" id="discover" data-en="Explore the silks" data-zh="探索面料" data-ms="Terokai sutera">Explore the silks</button>
@@ -152,7 +152,8 @@
      ['DhCy6A4TJMb','Burgundy embroidered Xiangyun silk waistcoat','酒红色刺绣香云纱马甲','Ves sutera Xiangyun bersulam merah hati'],
      ['DhCzHvEzbV1','Jade green Song brocade cape jacket','翡翠绿宋锦披肩外套','Jaket brokat Song hijau jed']
     ];
-    let look=0;
+    // Keep image positions and Reel links independent of the display order.
+    let look = Number(folds.find(el => el.open).dataset.look);
     function switchProduct(n){
       look=n;
       const arch=document.querySelector('.silkArch'),img=arch.querySelector(n===0?'.dressPreview':'.others'),lang=document.documentElement.lang;
@@ -163,9 +164,10 @@
       note.textContent = n===0 ? ({zh:'真丝旗袍 · AI 示意图',ms:'Cheongsam sutera · Pratonton AI',en:'Silk cheongsam · AI illustration'})[lang] : note.dataset[lang];
       document.querySelector('.silkLook a').href='https://www.instagram.com/shang202400/reel/'+visuals[n][0]+'/';
     }
-    folds.forEach((el,n)=>el.addEventListener('toggle',()=>{
+    folds.forEach(el=>el.addEventListener('toggle',()=>{
      if(!el.open)return;
-     folds.forEach(other=>{if(other!==el)other.open=false});switchProduct(n)
+     folds.forEach(other=>{if(other!==el)other.open=false});
+     switchProduct(Number(el.dataset.look));
     }));
     return () => switchProduct(look);
   }
