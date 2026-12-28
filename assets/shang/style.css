@@ -153,7 +153,7 @@ body.newsOpen{overflow:hidden}
 .silks .weaves{border-top:0}
 .silks .weaves details[open] summary{color:var(--claret);font-weight:500}
 .silkArch:before{content:'';position:absolute;inset:-14px;border:1px solid #caac7a99;border-radius:inherit;pointer-events:none}
-/* Keep the gold sweep on the outline, and the small glints inside the arch. */
+/* Keep the gold sweep on the outline, and the twinkling stars inside the arch. */
 .silkArch::after{
   border:1px solid #b27a37;
   box-shadow:inset 0 0 10px #d39c4433;
@@ -169,48 +169,15 @@ body.newsOpen{overflow:hidden}
   }
 }
 .silkGlitter{
-  position:absolute;inset:0;border-radius:inherit;overflow:hidden;pointer-events:none;
-  box-shadow:inset 0 0 13px #da9d413d;
-  --spark:#bd7d21;
-  background:
-    radial-gradient(circle at 13% 16%,var(--spark) 0.7px,transparent 1.5px),
-    radial-gradient(circle at 22% 9%,var(--spark) .6px,transparent 1.1px),
-    radial-gradient(circle at 74% 7%,var(--spark) .6px,transparent 1.4px),
-    radial-gradient(circle at 96% 28%,var(--spark) .8px,transparent 1.5px),
-    radial-gradient(circle at 4% 38%,var(--spark) .7px,transparent 1.2px),
-    radial-gradient(circle at 93% 90%,var(--spark) .6px,transparent 1.3px),
-    radial-gradient(circle at 9% 94%,var(--spark) .7px,transparent 1.5px);
+  position:absolute;inset:0;width:100%;height:100%;pointer-events:none;
+  border-radius:inherit;box-shadow:inset 0 0 16px #da9d4140;
 }
-.silkGlitter i{
-  position:absolute;left:var(--x);top:var(--y);width:var(--size,5%);aspect-ratio:1;
-  transform:translate(-50%,-50%);
-  filter:drop-shadow(0 0 3px #ffca5fc9)
-}
-.silkGlitter i::before{
-  content:"";display:block;width:100%;height:100%;
-  background:radial-gradient(circle,#fffceb 4%,#f7c750 20%,var(--spark) 56%);
-  clip-path:polygon(50% 0,57% 37%,64% 44%,100% 50%,64% 56%,57% 63%,50% 100%,43% 63%,36% 56%,0 50%,36% 44%,43% 37%);
-}
-.silkGlitter i:nth-child(1){--x:17%;--y:12%;--delay:-.6s}
-.silkGlitter i:nth-child(2){--x:67%;--y:5%;--delay:-3s;--size:3.6%}
-.silkGlitter i:nth-child(3){--x:92%;--y:22%;--delay:-1.9s;--size:5.6%}
-.silkGlitter i:nth-child(4){--x:4%;--y:44%;--delay:-4s;--size:3.5%}
-.silkGlitter i:nth-child(5){--x:96%;--y:79%;--delay:-.1s;--size:4%}
-.silkGlitter i:nth-child(6){--x:6%;--y:90%;--delay:-2.7s;--size:5.6%}
-.silkGlitter i:nth-child(7){--x:86%;--y:96%;--delay:-4.7s;--size:3.7%}
-@media (prefers-color-scheme:dark){.silkGlitter{--spark:#ffdb8b}}
 @media (prefers-reduced-motion:no-preference){
   .silkArch::after{animation:shangSheen 7s ease-in-out infinite alternate}
-  .silkGlitter i::before{animation:shangGlimmer 5.6s ease-in-out var(--delay) infinite}
 }
 @keyframes shangSheen{
   0%,12%{background-position:100% 50%}
   82%,100%{background-position:0% 50%}
-}
-@keyframes shangGlimmer{
-  0%,100%{opacity:.8;transform:scale(.8)}
-  17%{opacity:1;transform:scale(1.16)}
-  46%,62%{opacity:.32;transform:scale(.47)}
 }
 .silkLook figcaption{margin-top:25px}
 .shangNav:before{content:'';display:inline-block;width:21px;height:21px;margin-right:6px;background:url(plum-blossom.webp) 70% 11% / 340% auto no-repeat;vertical-align:middle;clip-path:circle(48%);transform:translateY(-2px)}
