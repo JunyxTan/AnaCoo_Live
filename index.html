@@ -1537,6 +1537,7 @@ header,.float-nav{will-change:transform}
 </footer>
 
 <script src="assets/vacation-rules.js"></script>
+<script src="assets/shang/campaign.js"></script>
 <script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script>
 (function(){
   // Always start new visits at the hero instead of restoring a previous
@@ -1562,7 +1563,12 @@ header,.float-nav{will-change:transform}
   var SHOP_TZ = vacationRules.SHOP_TIME_ZONE;
   var nowProvider = function(){ return window.__ANACOO_NOW ? new Date(window.__ANACOO_NOW) : new Date(); };
   var isUnavailableDate = vacationRules.isUnavailableDate;
-  var lang = localStorage.getItem("anacoo-lang") || "en";
+  var shang = window.AnaCooShang;
+  var campaignActive = shang && shang.isActive(vacationRules.businessDay(nowProvider()));
+  var updateLook = campaignActive ? shang.mount() : null;
+  var lang = "en";
+  try { lang = localStorage.getItem("anacoo-lang") || "en"; } catch(e) {}
+  if (!["en","zh","ms"].includes(lang)) lang = "en";
 
   function apply(l){
     document.documentElement.lang = (l==="zh"?"zh":(l==="ms"?"ms":"en"));
@@ -1582,7 +1588,8 @@ header,.float-nav{will-change:transform}
       b.classList.toggle("on", b.getAttribute("data-lang")===l);
     });
     lang = l;
-    localStorage.setItem("anacoo-lang", l);
+    if (updateLook) updateLook();
+    try { localStorage.setItem("anacoo-lang", l); } catch(e) {}
   }
   document.querySelectorAll(".lang button").forEach(function(b){
     b.addEventListener("click", function(){ apply(b.getAttribute("data-lang")); });
@@ -1596,22 +1603,36 @@ header,.float-nav{will-change:transform}
   var vacationClose = document.getElementById("vacationClose");
   var vacationBook = document.getElementById("vacationBook");
   var vacationDismissed = false;
+  var noticeKey = campaignActive ? "anacoo-lunar-shang-27-dismissed" : "anacoo-relocation-2026-dismissed";
   var vacationPreviousFocus = null;
   function wasVacationDismissed(){
     if(vacationDismissed) return true;
-    try { return sessionStorage.getItem("anacoo-relocation-2026-dismissed") === "1"; }
+    try { return sessionStorage.getItem(noticeKey) === "1"; }
     catch(e) { return false; }
   }
   function dismissVacation(){
     vacationDismissed = true;
-    try { sessionStorage.setItem("anacoo-relocation-2026-dismissed", "1"); } catch(e) {}
+    try { sessionStorage.setItem(noticeKey, "1"); } catch(e) {}
     vacationAnnouncement.hidden = true;
+    document.body.classList.remove('newsOpen');
+    document.querySelectorAll('[data-notice-inert]').forEach(function(el) {
+      el.inert = false;
+      el.removeAttribute('data-notice-inert');
+    });
     if(vacationPreviousFocus && document.contains(vacationPreviousFocus)) vacationPreviousFocus.focus();
   }
-  function showVacation(){
-    if(!vacationRules.shouldShowAnnouncement(nowProvider(), wasVacationDismissed())) return;
+  function showVacation(force){
+    if(!force && !vacationRules.shouldShowAnnouncement(nowProvider(), wasVacationDismissed())) return;
     vacationPreviousFocus = document.activeElement;
     vacationAnnouncement.hidden = false;
+    vacationAnnouncement.querySelector('.vacation-dialog').scrollTop = 0;
+    document.body.classList.add('newsOpen');
+    Array.from(document.body.children).forEach(function(el) {
+      if (el !== vacationAnnouncement && el.tagName !== 'SCRIPT' && !el.inert) {
+        el.inert = true;
+        el.setAttribute('data-notice-inert', '');
+      }
+    });
     vacationClose.focus();
   }
   vacationClose.addEventListener("click", dismissVacation);
@@ -1620,11 +1641,22 @@ header,.float-nav{will-change:transform}
   vacationAnnouncement.addEventListener("keydown", function(e){
     if(e.key === "Escape"){ e.preventDefault(); dismissVacation(); return; }
     if(e.key !== "Tab") return;
-    var focusable = [vacationClose, vacationBook];
+    var focusable = Array.from(vacationAnnouncement.querySelectorAll('button,a,summary'))
+      .filter(function(el) { return el.getClientRects().length > 0; });
     var first = focusable[0], last = focusable[focusable.length - 1];
     if(e.shiftKey && document.activeElement === first){ e.preventDefault(); last.focus(); }
     else if(!e.shiftKey && document.activeElement === last){ e.preventDefault(); first.focus(); }
   });
+  if (campaignActive) {
+    document.getElementById('showNews').addEventListener('click',function(){ showVacation(true); });
+    document.getElementById('discover').addEventListener('click',function(){
+      dismissVacation();
+      document.getElementById('shang').scrollIntoView({block:'start'});
+      document.querySelector('#shang summary').focus({preventScroll:true});
+    });
+    document.querySelector('header .brand').setAttribute('href','#shang');
+    document.querySelector('.float-nav a').setAttribute('href','#shang');
+  }
   window.setTimeout(showVacation, 0);
 
   // mobile menu toggle (mobile only)

@@ -1,0 +1,176 @@
+// Enhance the existing homepage only during the Singapore campaign.
+// The normal header and relocation notice stay available outside this window.
+(function(root) {
+  'use strict';
+
+  function isActive(day) {
+    // Announce on Dec 28, one day before the booth opens.
+    return day >= '2026-12-28' && day <= '2027-02-18';
+  }
+
+  function mount() {
+    const sheet = document.createElement('link');
+    sheet.rel = 'stylesheet';
+    sheet.href = 'assets/shang/style.css';
+    document.head.appendChild(sheet);
+
+    document.querySelectorAll('.nav-links, #mobileMenu .wrap').forEach(nav => {
+      nav.insertAdjacentHTML('afterbegin', `<a class="shangNav" href="#shang" data-en="SHANG" data-zh="裳 SHANG" data-ms="SHANG">SHANG</a>`);
+    });
+    document.querySelector('.nav-right').insertAdjacentHTML('afterbegin', `<button type="button" id="showNews" aria-haspopup="dialog" aria-controls="vacationAnnouncement" aria-label="Announcements" data-en-aria="Announcements" data-zh-aria="公告" data-ms-aria="Pengumuman"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M18 9a6 6 0 00-12 0c0 6-2.5 6-2.5 8H20.5C20.5 15 18 15 18 9ZM10 20a2.5 2.5 0 004 0M12 1v2"/></svg></button>`);
+    document.querySelector('#home').insertAdjacentHTML('beforebegin', `<section id="shang" class="silks" aria-labelledby="silkTitle">
+    <div class="threads" aria-hidden="true"><svg viewBox="0 0 920 620" preserveAspectRatio="none" fill="none" stroke="currentColor" stroke-width=".65">
+        <path d="M32 651 C265 550, 527 205, 985 142"/>
+        <path d="M27 651 C271 542, 522 216, 985 148"/>
+        <path d="M22 651 C277 534, 517 227, 985 154"/>
+        <path d="M17 651 C283 526, 512 238, 985 160"/>
+        <path d="M12 651 C289 518, 507 249, 985 166"/>
+        <path d="M7 651 C295 510, 502 260, 985 172"/>
+        <path d="M2 651 C301 502, 497 271, 985 178"/>
+        <path d="M-3 651 C307 494, 492 282, 985 184"/>
+        <path d="M-8 651 C313 486, 487 293, 985 190"/>
+        <path d="M-13 651 C319 478, 482 304, 985 196"/>
+        <path d="M-18 651 C325 470, 477 315, 985 202"/>
+        <path d="M-23 651 C331 462, 472 326, 985 208"/>
+        <path d="M-28 651 C337 454, 467 337, 985 214"/>
+        <path d="M-33 651 C343 446, 462 348, 985 220"/>
+        <path d="M-38 651 C349 438, 457 359, 985 226"/>
+        <path d="M-43 651 C355 430, 452 370, 985 232"/>
+        <path d="M-48 651 C361 422, 447 381, 985 238"/>
+        <path d="M-53 651 C367 414, 442 392, 985 244"/>
+        <path d="M-58 651 C373 406, 437 403, 985 250"/>
+        <path d="M-63 651 C379 398, 432 414, 985 256"/>
+        <path d="M-68 651 C385 390, 427 425, 985 262"/>
+        <path d="M-73 651 C391 382, 422 436, 985 268"/>
+        <path d="M-78 651 C397 374, 417 447, 985 274"/>
+        <path d="M-83 651 C403 366, 412 458, 985 280"/>
+        <path d="M-88 651 C409 358, 407 469, 985 286"/>
+        <path d="M-93 651 C415 350, 402 480, 985 292"/>
+        <path d="M-98 651 C421 342, 397 491, 985 298"/>
+        <path d="M-103 651 C427 334, 392 502, 985 304"/>
+        <path d="M-108 651 C433 326, 387 513, 985 310"/>
+        <path d="M-113 651 C439 318, 382 524, 985 316"/></svg>
+        </div>
+    <div class="silkLayout">
+        <div class="boothSprig" aria-hidden="true">
+        </div>
+    <div class="silkText">
+    <div class="shangBrand">
+        <span class="acType">AnaCoo</span>
+        <span class="joinType">×</span>
+        <span class="sealType" lang="zh">裳</span>
+        <span class="shangType">SHANG</span>
+        </div>
+        <h2 id="silkTitle" data-en="The art of &lt;em&gt;silk&lt;/em&gt;" data-zh="丝韵新裳" data-ms="Seni &lt;em&gt;sutera&lt;/em&gt;">The art of <em>silk</em></h2>
+    <div class="ribbon" aria-hidden="true"><i></i>
+        </div>
+        <div class="weaves">
+        <details name="fabric" open>
+        <summary><span  data-en="Mulberry silk" data-zh="桑蚕丝" data-ms="Sutera mulberi">Mulberry silk</span><small  data-en="桑蚕丝" data-zh="Mulberry silk" data-ms="桑蚕丝">桑蚕丝</small></summary>
+        <p  data-en="Fine strands reeled together from several cocoons give the silk a soft, natural sheen." data-zh="从多枚蚕茧中抽丝合股，织出柔滑细腻、光泽温润的桑蚕丝。" data-ms="Filamen halus daripada beberapa kepompong digabungkan untuk menghasilkan sutera yang lembut dan berkilau semula jadi.">Fine strands reeled together from several cocoons give the silk a soft, natural sheen.</p>
+        </details>
+        <details name="fabric">
+        <summary><span  data-en="Xiangyun silk" data-zh="香云纱" data-ms="Sutera Xiangyun">Xiangyun silk</span><small  data-en="香云纱" data-zh="Xiangyun silk" data-ms="香云纱">香云纱</small></summary>
+        <p  data-en="In Guangdong, artisans dip silk in plant dye, dry it in the sun and use iron-rich river mud to deepen the colour." data-zh="广东匠人以薯莨汁反复浸染、日晒，再用富含铁质的河泥处理，令绸面泛出温润的乌光。" data-ms="Di Guangdong, sutera dicelup dengan pewarna tumbuhan dan dijemur berulang kali. Lumpur sungai yang kaya dengan besi memperdalam warnanya.">In Guangdong, artisans dip silk in plant dye, dry it in the sun and use iron-rich river mud to deepen the colour.</p>
+        </details>
+        <details name="fabric">
+        <summary><span  data-en="Song brocade" data-zh="宋锦" data-ms="Brokat Song">Song brocade</span><small  data-en="宋锦" data-zh="Song brocade" data-ms="宋锦">宋锦</small></summary>
+        <p  data-en="Suzhou weavers interlace coloured threads to create intricate motifs in a process of more than 20 steps." data-zh="苏州宋锦从缫丝、染色到织成，历经二十多道工序。彩色经纬丝线交织，织出层次细腻的纹样。" data-ms="Penenun Suzhou menyilangkan benang berwarna untuk membentuk motif halus melalui lebih 20 langkah pembuatan.">Suzhou weavers interlace coloured threads to create intricate motifs in a process of more than 20 steps.</p>
+        </details>
+        </div>
+        </div>
+        <figure class="silkLook">
+        <div class="silkArch" data-look="0">
+        <img class="dressPreview" src="assets/shang/cheongsam.webp" width="1086" height="1448" fetchpriority="high" alt="Lilac floral silk cheongsam">
+        <img class="others" src="assets/shang/shang-products.webp" width="1881" height="836" alt="">
+        </div><figcaption>
+        <span class="visual-note" data-en="AI illustration" data-zh="AI 款式示意图" data-ms="Pratonton AI">AI illustration</span>
+        <a href="https://www.instagram.com/shang202400/reel/DhC0S6nzH5A/" rel="noopener noreferrer" target="_blank"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="10"/>
+        <path d="M10 8l6 4-6 4z" fill="currentColor" /></svg><span  data-en="Watch SHANG’s Reel" data-zh="观看裳 SHANG 短片" data-ms="Tonton Reel SHANG">Watch SHANG’s Reel</span></a></figcaption></figure>
+        </div>
+        <div id="popup" class="silkEvent">
+        <div class="silkEventInner">
+        <div>
+        <div class="eventTag" data-en="Lunar New Year 2027" data-zh="2027 农历新年" data-ms="Tahun Baharu Cina 2027">Lunar New Year 2027</div>
+        <h2  data-en="Visit 裳 SHANG’s pop-up booth" data-zh="欢迎莅临裳 SHANG 快闪专柜" data-ms="Kunjungi gerai pop-up 裳 SHANG">Visit 裳 SHANG’s pop-up booth</h2>
+        </div>
+        <div class="eventWhen"><strong  data-en="TANGS at VivoCity" data-zh="怡丰城 TANGS" data-ms="TANGS di VivoCity">TANGS at VivoCity</strong><span  data-en="29 Dec 2026 – 18 Feb 2027" data-zh="2026年12月29日至2027年2月18日" data-ms="29 Dis 2026 – 18 Feb 2027">29 Dec 2026 – 18 Feb 2027</span>
+        </div>
+        <a class="directions" target="_blank" rel="noopener noreferrer" href="https://www.google.com/maps/search/?api=1&amp;query=TANGS%20VivoCity%20Singapore"><svg viewBox="0 0 24 24" width="19" height="19" stroke="currentColor" stroke-width="1.65" fill="none">
+        <path d="M20 10c0 5.4-8 12-8 12S4 15.4 4 10a8 8 0 1116 0Z"/><circle cx="12" cy="10" r="2.8"/></svg><span  data-en="Get directions" data-zh="查看路线" data-ms="Lihat arah">Get directions</span></a>
+        </div>
+        </div>
+        </section>`);
+
+    // Move the original notice, language-independent close control and WhatsApp CTA.
+    const dialog = document.querySelector('.vacation-dialog');
+    const title = dialog.querySelector('#vacationTitle');
+    const originalCopy = dialog.querySelector('#vacationCopy');
+    const actions = dialog.querySelector('.vacation-actions');
+    const heading = document.createElement('h3');
+    for (const a of title.attributes) {
+      if (a.name !== 'id') heading.setAttribute(a.name, a.value);
+    }
+    heading.textContent = title.textContent;
+    title.remove();
+    dialog.insertAdjacentHTML('afterbegin', `<div class="newsTop">
+        <div class="lang" role="group" aria-label="Language">
+            <button data-lang="en" class="on">EN</button>
+            <button data-lang="zh">中文</button>
+            <button data-lang="ms">BM</button>
+          </div>
+        </div>
+        <div class="campaign">
+        <div class="eventTag" data-en="Lunar New Year 2027" data-zh="2027 农历新年" data-ms="Tahun Baharu Cina 2027">Lunar New Year 2027</div>
+        <h2 id="vacationTitle" aria-label="AnaCoo × 裳 SHANG">
+        <span class="acType">AnaCoo</span>
+        <span class="joinType">×</span>
+        <span class="sealType" lang="zh">裳</span>
+        <span class="shangType">SHANG</span></h2>
+        <p id="popCopy" data-en="Discover mulberry silk, Xiangyun silk and Song brocade at 裳 SHANG’s pop-up booth." data-zh="诚邀您到裳 SHANG 快闪专柜，近赏桑蚕丝、香云纱与宋锦的独特韵味。" data-ms="Kenali sutera mulberi, sutera Xiangyun dan brokat Song di gerai pop-up 裳 SHANG.">Discover mulberry silk, Xiangyun silk and Song brocade at 裳 SHANG’s pop-up booth.</p><strong  data-en="TANGS at VivoCity" data-zh="怡丰城 TANGS" data-ms="TANGS di VivoCity">TANGS at VivoCity</strong>
+        <div class="eventDays" data-en="29 Dec 2026 – 18 Feb 2027" data-zh="2026年12月29日至2027年2月18日" data-ms="29 Dis 2026 – 18 Feb 2027">29 Dec 2026 – 18 Feb 2027</div>
+        <div class="newsButtons">
+        <button type="button" id="discover" data-en="Explore the silks" data-zh="探索面料" data-ms="Terokai sutera">Explore the silks</button>
+        <a target="_blank" rel="noopener noreferrer" href="https://www.google.com/maps/search/?api=1&amp;query=TANGS%20VivoCity%20Singapore" data-en="Get directions" data-zh="查看路线" data-ms="Lihat arah">Get directions</a>
+        </div>
+        </div>
+        <div class="localNews">
+        <h3  data-en="AnaCoo Tailor has moved to Singapore" data-zh="AnaCoo Tailor 已迁至新加坡" data-ms="AnaCoo Tailor kini di Singapura">AnaCoo Tailor has moved to Singapore</h3>
+        <p id="relocationText" data-en="Our R&amp;amp;F Princess Cove location in Johor Bahru has closed. Thank you for your support." data-zh="新山富力公主湾旧址已停止营业。感谢您一直以来的支持。" data-ms="Lokasi R&amp;amp;F Princess Cove di Johor Bahru telah ditutup. Terima kasih atas sokongan anda.">Our R&amp;F Princess Cove location in Johor Bahru has closed. Thank you for your support.</p>
+        <p class="yishun">Blk 838 Yishun Street 81, Singapore 760838</p>
+        <details class="fullNews">
+        <summary  data-en="Read the full notice" data-zh="查看完整公告" data-ms="Baca notis penuh">Read the full notice</summary>    </details></div>`);
+    dialog.querySelector('.newsTop').prepend(dialog.querySelector('#vacationClose'));
+    dialog.querySelector('.fullNews').append(heading, originalCopy);
+    dialog.querySelector('.localNews').append(actions);
+    dialog.setAttribute('aria-describedby', 'popCopy relocationText');
+
+    const folds = [...document.querySelectorAll('#shang .weaves details')];
+    const visuals=[
+     ['DhC0S6nzH5A','Lilac floral silk cheongsam','淡紫花卉真丝旗袍','Cheongsam sutera ungu muda'],
+     ['DhCy6A4TJMb','Burgundy embroidered Xiangyun silk waistcoat','酒红色刺绣香云纱马甲','Ves sutera Xiangyun bersulam merah hati'],
+     ['DhCzHvEzbV1','Jade green Song brocade cape jacket','翡翠绿宋锦披肩外套','Jaket brokat Song hijau jed']
+    ];
+    let look=0;
+    function switchProduct(n){
+      look=n;
+      const arch=document.querySelector('.silkArch'),img=arch.querySelector(n===0?'.dressPreview':'.others'),lang=document.documentElement.lang;
+      arch.dataset.look=String(n);
+      img.alt=visuals[n][lang==='zh'?2:lang==='ms'?3:1];
+      arch.style.setProperty('--offset',[0,-33.333333333,-66.666666666][n]+'%');
+      const note = document.querySelector('.visual-note');
+      note.textContent = n===0 ? ({zh:'真丝旗袍 · AI 示意图',ms:'Cheongsam sutera · Pratonton AI',en:'Silk cheongsam · AI illustration'})[lang] : note.dataset[lang];
+      document.querySelector('.silkLook a').href='https://www.instagram.com/shang202400/reel/'+visuals[n][0]+'/';
+    }
+    folds.forEach((el,n)=>el.addEventListener('toggle',()=>{
+     if(!el.open)return;
+     folds.forEach(other=>{if(other!==el)other.open=false});switchProduct(n)
+    }));
+    return () => switchProduct(look);
+  }
+
+  const campaign = {isActive, mount};
+  if (typeof module === 'object' && module.exports) module.exports = campaign;
+  else root.AnaCooShang = campaign;
+})(globalThis);

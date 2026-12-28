@@ -25,14 +25,16 @@ test("relocation announcement follows the Singapore time zone and dismissal", ()
 test("website updates address, number, Google Maps, dates and Singapore-only pricing", () => {
   const html=fs.readFileSync(path.join(__dirname,"..","index.html"),"utf8");
   assert.match(html,/Blk 838 Yishun Street 81, Singapore 760838/);
-  const mapQuery = encodeURIComponent("Blk 838 Yishun Street 81, Singapore 760838");
+  const mapQuery = encodeURIComponent("AnaCoo Tailor, Singapore");
   assert.ok(html.includes('href="https://maps.app.goo.gl/7mgkJyC14zxMSuup9"'));
   assert.ok(html.includes('src="https://www.google.com/maps?q=' + mapQuery + '&amp;z=17&amp;output=embed"'));
   assert.doesNotMatch(html, /Ang Mo Kio|560536|1\.3745%2C103\.8541|u8zYBiL8jD2Awq9P8/);
   assert.match(html,/https:\/\/wa\.me\/6587857890/);
   assert.match(html,/var WA = "6587857890"/);
   assert.match(html,/isUnavailableDate\(d\)/);
-  assert.match(html,/sessionStorage\.setItem\("anacoo-relocation-2026-dismissed"/);
+  assert.ok(html.includes('"anacoo-relocation-2026-dismissed"'));
+  assert.ok(html.includes('"anacoo-lunar-shang-27-dismissed"'));
+  assert.ok(html.includes('sessionStorage.setItem(noticeKey, "1")'));
   assert.match(html,/role="dialog" aria-modal="true"/);
   assert.doesNotMatch(html,/R&amp;F Princess Cove, Block A7-1, Johor Bahru/);
   assert.doesNotMatch(html,/60123608968|1\.4592273|1\.4590,103\.7679|LAST_JB_SERVICE_DAY/);
@@ -66,4 +68,29 @@ test("published Singapore alteration price list shows clear SGD guide rates", ()
   rowPrice(jeans, "Repair hole", "S$5–S$10");
   assert.equal((pricing.match(/<div class="prow">/g) || []).length, 16);
   assert.doesNotMatch(pricing, /Quotes in SGD \(Singapore Dollars\)/);
+});
+
+test("SHANG announcement starts a day before the booth and ends after 18 February in Singapore", () => {
+  const shang = require("../assets/shang/campaign.js");
+  const active = date => shang.isActive(rules.businessDay(new Date(date)));
+  assert.equal(active("2026-12-27T15:59:59Z"), false);
+  assert.equal(active("2026-12-27T16:00:00Z"), true);
+  assert.equal(active("2026-12-29T01:00:00Z"), true);
+  assert.equal(active("2027-02-18T15:59:59Z"), true);
+  assert.equal(active("2027-02-18T16:00:00Z"), false);
+  assert.equal(rules.shouldShowAnnouncement(new Date("2027-02-18T16:00:00Z"), false), true);
+});
+
+test("SHANG feature and notice share the booth dates, directions and translated venue", () => {
+  const js = fs.readFileSync(path.join(__dirname, "../assets/shang/campaign.js"), "utf8");
+  for (const phrase of ["29 Dec 2026 – 18 Feb 2027", "2026年12月29日至2027年2月18日",
+    "29 Dis 2026 – 18 Feb 2027", "TANGS at VivoCity", "怡丰城 TANGS", "TANGS di VivoCity",
+    "query=TANGS%20VivoCity%20Singapore"]) {
+    assert.ok(js.split(phrase).length >= 3, phrase);
+  }
+  assert.equal((js.match(/<details name="fabric"/g) || []).length, 3);
+  for (const reel of ["DhC0S6nzH5A", "DhCy6A4TJMb", "DhCzHvEzbV1"]) {
+    assert.ok(js.includes("'" + reel + "'"));
+  }
+  assert.ok(js.includes("AI illustration"));
 });
