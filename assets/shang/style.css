@@ -152,9 +152,20 @@ body.newsOpen{overflow:hidden}
 .ribbon i:after{left:7px;top:-5px}.ribbon i:before{right:7px;bottom:-5px}
 .silks .weaves{border-top:0}
 .silks .weaves details[open] summary{color:var(--claret);font-weight:500}
-.boothSprig{position:absolute;z-index:1;pointer-events:none;top:-1px;right:calc((100% - 100vw) / 2);background:var(--branch) top right/contain no-repeat;width:clamp(185px,19vw,330px);aspect-ratio:1;filter:drop-shadow(1px 4px 3px #60341319)}
 .silkArch:before{content:'';position:absolute;inset:-14px;border:1px solid #caac7a99;border-radius:inherit;pointer-events:none}
-.silkLook::before{content:'';position:absolute;z-index:1;pointer-events:none;background:var(--branch) center/contain no-repeat;width:38%;aspect-ratio:1;bottom:50px;left:-23%;transform:rotate(170deg);filter:drop-shadow(0 4px 4px #60341313)}
+/* Pin both branches to the product, above both gold outlines, at every width. */
+.silkLook { isolation:isolate }
+.silkArch { z-index:0 }
+.silkLook::before,.silkLook::after {
+  content:"";position:absolute;z-index:1;pointer-events:none;
+  background:var(--branch) center/contain no-repeat;aspect-ratio:1;
+  filter:drop-shadow(0 3px 3px #43152333);
+}
+.silkLook::before { bottom:50px;left:-23%;width:38%;transform:rotate(170deg) }
+.silkLook::after {
+  top:0;right:-33%;width:56%;transform:translateY(-26%);
+  mask-image:linear-gradient(45deg,#000 85%,transparent 99%);
+}
 .silkLook figcaption{margin-top:25px}
 .shangNav:before{content:'';display:inline-block;width:21px;height:21px;margin-right:6px;background:url(plum-blossom.webp) 70% 11% / 340% auto no-repeat;vertical-align:middle;clip-path:circle(48%);transform:translateY(-2px)}
 #vacationAnnouncement .campaign{position:relative;isolation:isolate;overflow:hidden;background:radial-gradient(ellipse at top center,#8b3041,#61142c 75%)}
@@ -164,7 +175,7 @@ body.newsOpen{overflow:hidden}
 #vacationTitle .joinType{color:#ebc88c}
 #vacationTitle .sealType{background:#ffe7b3;color:#742039;outline-color:#9e6436;box-shadow:0 0 0 1px #f2d59e}
 #vacationAnnouncement .eventTag{color:#ffdfaa}
-@media(min-width:741px) and (max-width:1120px){.boothSprig{width:17vw}.silkLook::before{width:32%;left:-17%}}
+@media(min-width:741px) and (max-width:1120px){.silkLook::before{width:32%;left:-17%}}
 @media(max-width:740px){
 .shangBrand{font-size:clamp(1.31rem,5.7vw,1.96rem);margin:3px 0 24px}
 #silkTitle{margin:0}
@@ -172,12 +183,12 @@ body.newsOpen{overflow:hidden}
 .silks .weaves{grid-row:4;margin-top:0}
 .silkArch:before{inset:-8px}
 .silkLook:before{display:none}
-.boothSprig{width:clamp(84px,23vw,148px)}
+.silkLook::after{right:-25%;width:48%;transform:translateY(-30%)}
 .silkLook figcaption{margin-top:15px}
 #vacationAnnouncement #vacationTitle{font-size:clamp(1.25rem,6.3vw,2.2rem)}
 .campaign:before,.campaign:after{width:15%}
 }
-@media(max-width:440px){.boothSprig{width:25vw}.shangBrand{font-size:5.6vw}.campaign .eventTag{font-size:.75rem;letter-spacing:.11em}.campaign .joinType{margin:0 .45em}}
+@media(max-width:440px){.shangBrand{font-size:5.6vw}.campaign .eventTag{font-size:.75rem;letter-spacing:.11em}.campaign .joinType{margin:0 .45em}}
 @media(prefers-color-scheme:dark){
 .shangBrand,.silks .weaves details[open] summary{color:#f6d8a6}
 .silks .ribbon{--pearl:#3a2623;--gilt:#f1c996}
@@ -185,8 +196,6 @@ body.newsOpen{overflow:hidden}
 }
 /* Keep embroidery within the margins of the product and lettering. */
 @media(min-width:741px){.campaign:before,.campaign:after{width:16.5%}}
-@media(min-width:741px) and (max-width:1320px){.boothSprig{width:16vw}}
-@media(max-width:740px){.boothSprig{width:min(21vw,102px)}}
 .shangBrand .acType,.shangBrand .shangType,#vacationTitle .acType,#vacationTitle .shangType{font-family:Silk,Georgia,serif!important}
 .silkText .weaves summary:focus-visible{outline:2px solid currentColor;outline-offset:2px}
 

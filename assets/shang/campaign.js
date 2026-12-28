@@ -11,7 +11,7 @@
   function mount() {
     const sheet = document.createElement('link');
     sheet.rel = 'stylesheet';
-    sheet.href = 'assets/shang/style.css?v=jade4';
+    sheet.href = 'assets/shang/style.css?v=bloom5';
     document.head.appendChild(sheet);
 
     document.querySelectorAll('.nav-links, #mobileMenu .wrap').forEach(nav => {
@@ -53,8 +53,6 @@
         <path d="M-113 651 C439 318, 382 524, 985 316"/></svg>
         </div>
     <div class="silkLayout">
-        <div class="boothSprig" aria-hidden="true">
-        </div>
     <div class="silkText">
     <div class="shangBrand">
         <span class="acType">AnaCoo</span>
