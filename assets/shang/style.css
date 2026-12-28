@@ -184,3 +184,40 @@ body.newsOpen{overflow:hidden}
 @media(max-width:740px){.boothSprig{width:min(21vw,102px)}}
 .shangBrand .acType,.shangBrand .shangType,#vacationTitle .acType,#vacationTitle .shangType{font-family:Silk,Georgia,serif!important}
 .silkText .weaves summary:focus-visible{outline:2px solid currentColor;outline-offset:2px}
+
+/* Dark mode keeps the original garment colours and swaps the pale studio backdrop. */
+@media (prefers-color-scheme: dark) {
+  .silks {
+    background: radial-gradient(ellipse at 73% 42%, #41252f, transparent 57%), #1c1419;
+    color: #fff0db;
+  }
+  .silkArch::after { border-color: #d5ac74 }
+  .silkArch::before { border-color: #d8b17b80 }
+  .silkArch[data-look="0"] { --glow-tone: #635061; --hem: 94% }
+  .silkArch[data-look="1"] { --glow-tone: #996a60 }
+  .silkArch[data-look="2"] { --glow-tone: #826350 }
+  @supports (clip-path: url(#shangWaistcoat)) {
+    .silkWindow {
+      background:
+        radial-gradient(ellipse 38% 3% at 50% var(--hem,89%), #10070aba, transparent),
+        radial-gradient(ellipse at 50% 44%, var(--glow-tone), #412630 64%, #24151d);
+      box-shadow: 0 20px 36px -22px #0d060a;
+    }
+    .silkArch[data-look="1"] .others { clip-path: url(#shangWaistcoat) }
+    .silkArch[data-look="2"] .others { clip-path: url(#shangJacket) }
+    .silkArch .dressPreview { clip-path: url(#shangCheongsam) }
+  }
+  #vacationAnnouncement {
+    color-scheme: dark;
+    --paper: #261a20;
+    --ink: #fff1d8;
+    --ink-soft: #e8d8cf;
+    --line: #795e52;
+    --gold: #efc990;
+    --gold-soft: #b48b5b;
+  }
+  #vacationAnnouncement .newsTop { background: var(--paper); box-shadow: 0 1px 0 var(--line) }
+  #vacationAnnouncement .newsTop .lang button.on { background: var(--gold); color: #321723 }
+  #vacationAnnouncement #vacationBook { color: var(--gold) }
+  #vacationAnnouncement .campaign { background: radial-gradient(ellipse at top, #77283b, #461324 80%) }
+}

@@ -11,7 +11,7 @@
   function mount() {
     const sheet = document.createElement('link');
     sheet.rel = 'stylesheet';
-    sheet.href = 'assets/shang/style.css?v=arch2';
+    sheet.href = 'assets/shang/style.css?v=plum3';
     document.head.appendChild(sheet);
 
     document.querySelectorAll('.nav-links, #mobileMenu .wrap').forEach(nav => {
@@ -81,6 +81,40 @@
         </div>
         </div>
         <figure class="silkLook">
+        <!-- Each clip uses the source image's coordinate system, including both panels of the product sheet. -->
+        <svg width="0" height="0" aria-hidden="true" focusable="false" style="position:absolute">
+          <defs>
+            <clipPath id="shangWaistcoat" clipPathUnits="objectBoundingBox">
+              <path transform="scale(0.0005316321 0.0011961722)" d="
+                M895 111 Q940 114 978 111 Q987 110 990 116 L1012 142 L1100 182 Q1103 183 1101 188
+                C1089 242 1077 327 1121 349 C1104 466 1139 597 1149 697
+                Q1121 716 951 725 Q947 725 946 706 L924 706 L922 725
+                Q790 719 730 700 C746 578 781 455 760 350
+                C805 326 792 244 780 183 L870 142 Q882 129 890 115 Z"/>
+            </clipPath>
+            <clipPath id="shangJacket" clipPathUnits="objectBoundingBox">
+              <path transform="scale(0.0005316321 0.0011961722)" d="
+                M1522 111 Q1557 113 1591 111 Q1599 110 1602 117 L1627 150
+                C1663 167 1698 172 1709 206 C1742 287 1785 400 1838 518
+                Q1758 591 1727 604 L1715 577 Q1727 657 1728 709
+                Q1677 722 1648 717 Q1628 712 1613 718 Q1601 722 1570 721
+                L1568 715 L1549 715 L1549 721 Q1496 720 1476 715
+                C1456 711 1432 724 1378 709 Q1383 633 1391 580 L1377 604
+                Q1348 596 1261 518 C1310 398 1353 295 1392 211
+                C1407 171 1442 173 1485 150 L1517 114 Z"/>
+            </clipPath>
+            <clipPath id="shangCheongsam" clipPathUnits="objectBoundingBox">
+              <path transform="scale(0.0009208103 0.0006906077)" d="
+                M482 62 Q488 56 544 57 Q601 56 606 63 L618 104
+                Q644 121 731 147 C756 153 760 182 800 276 Q771 307 718 323
+                L715 318 C706 357 677 437 681 491 C686 569 750 595 738 813
+                C734 941 715 1140 707 1334 Q695 1347 542 1349 Q394 1347 373 1335
+                C365 1141 347 941 346 816 C334 598 401 567 404 490
+                C405 436 383 365 371 317 L367 323 Q322 308 286 277
+                C327 171 330 154 352 147 Q439 122 466 104 Z"/>
+            </clipPath>
+          </defs>
+        </svg>
         <div class="silkArch" data-look="1" style="--offset:-33.333333333%">
         <div class="silkWindow">
           <img class="dressPreview" src="assets/shang/cheongsam.webp" width="1086" height="1448" alt="Lilac floral silk cheongsam">
