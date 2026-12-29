@@ -92,6 +92,32 @@
     return item.photos[1] ? item.alternate || 'back' : null;
   }
 
+  // Mobile browsers may drop :active during a long press. Track the physical
+  // press separately from loading the second photo, including single views.
+  function bindPressGlow(doc, win) {
+    let held, pointer;
+    const clear = () => {
+      held?.classList.remove('holding');
+      held = pointer = null;
+    };
+    doc.addEventListener('pointerdown', e => {
+      if (e.pointerType === 'mouse' || e.isPrimary === false) return;
+      clear();
+      const control = e.target.closest('.card, #zoom, .previewCue');
+      if (!control) return;
+      held = control.closest('.card, .media');
+      pointer = e.pointerId;
+      held.classList.add('holding');
+    }, {passive:true});
+    for (const event of ['pointerup','pointercancel','lostpointercapture']) {
+      doc.addEventListener(event, e => {
+        if (e.pointerId === pointer) clear();
+      }, true);
+    }
+    win.addEventListener('blur', clear);
+    doc.addEventListener('visibilitychange', clear);
+  }
+
   // Keep the hit area fixed while the two photos turn. A late load must never
   // reveal the second image after the pointer has left.
   function bindPreview(target, photo, card = false) {
@@ -118,6 +144,7 @@
     target.addEventListener('pointerleave', reset);
     target.addEventListener('pointercancel', reset);
     if (card) return;
+    target.addEventListener('lostpointercapture', reset);
     target.addEventListener('pointerdown', e => {
       if (e.pointerType !== 'mouse') show();
     });
@@ -133,7 +160,7 @@
   }
 
   if (typeof module === 'object' && module.exports) {
-    module.exports = { items, colours, languages, enquiry, categories, stockList, listedItems, alternateView, bindPreview };
+    module.exports = { items, colours, languages, enquiry, categories, stockList, listedItems, alternateView, bindPreview, bindPressGlow };
     return;
   }
 
@@ -336,6 +363,7 @@
     if (location.hash && !dialog.open) history.replaceState(null, '', location.pathname + location.search);
   };
   window.addEventListener('hashchange', showPiece);
+  bindPressGlow(document, window);
   refreshStock();
   translate();
   showPiece();

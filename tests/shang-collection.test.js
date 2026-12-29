@@ -161,3 +161,41 @@ test('SHANG product names, feature and customer enquiries use the updated wordin
     assert.doesNotMatch(decodeURIComponent(enquiry(item,lang,false,false)),removed);
   }
 });
+
+test('Touch glow lasts until the same pointer releases, scrolls or loses capture', () => {
+  const {bindPressGlow} = require('../assets/shang/collection.js');
+  const doc = new EventTarget(), win = new EventTarget();
+  let active = false;
+  const control = {classList:{
+    add: key => { active = key === 'holding'; },
+    remove: key => { if (key === 'holding') active = false; }
+  }};
+  control.closest = () => control;
+  doc.closest = () => control;
+  const fire = (type, pointerId=1, pointerType='touch') =>
+    doc.dispatchEvent(Object.assign(new Event(type), {pointerType, pointerId}));
+  bindPressGlow(doc, win);
+  fire('pointerdown',1,'mouse');
+  assert.equal(active,false);
+  for (const end of ['pointerup','pointercancel','lostpointercapture','visibilitychange','blur']) {
+    fire('pointerdown');
+    assert.equal(active,true);
+    fire('pointerup',2);
+    assert.equal(active,true);
+    if (end === 'blur') win.dispatchEvent(new Event('blur'));
+    else fire(end);
+    assert.equal(active,false,end);
+  }
+  doc.closest = () => null;
+  fire('pointerdown');
+  assert.equal(active,false);
+});
+
+test('Losing pointer capture during a touch also exits the alternate photo', () => {
+  const p = previewFixture();
+  p.load();
+  p.enter('pointerdown','touch');
+  assert.equal(p.showing(),true);
+  p.enter('lostpointercapture','touch');
+  assert.equal(p.showing(),false);
+});

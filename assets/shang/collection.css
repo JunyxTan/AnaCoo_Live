@@ -159,18 +159,24 @@ footer {font-size:14px}
 }
 
 /* Alpha-aware garment lighting follows each cutout, including alternate views. */
+.card, #zoom { -webkit-touch-callout:none; -webkit-user-select:none; user-select:none }
 @media(prefers-color-scheme:dark){
+  .photo {--white-glow:drop-shadow(0 0 3px #ffffffe6) drop-shadow(0 0 12px #ffffff99)}
   .photo img {
     filter:drop-shadow(0 0 3px #ff3daeaa) drop-shadow(0 0 12px #ff3dae80);
   }
   article:has(:focus-visible) .photo img, #zoom:focus-visible img,
-  .card:active .photo img, #zoom:active img {
-    filter:drop-shadow(0 0 3px #ffffffe6) drop-shadow(0 0 12px #ffffff99);
+  .card:active .photo img, #zoom:active img, .media .previewing img,
+  .holding .photo img {
+    filter:var(--white-glow);
   }
+}
+@media(prefers-color-scheme:dark) and (prefers-reduced-motion:no-preference){
+  .holding .photo img {transition-duration:.45s,.08s}
 }
 @media(prefers-color-scheme:dark) and (hover:hover){
   article:hover .photo img, #zoom:hover img {
-    filter:drop-shadow(0 0 3px #ffffffe6) drop-shadow(0 0 12px #ffffff99);
+    filter:var(--white-glow);
   }
 }
 
@@ -215,9 +221,6 @@ footer {font-size:14px}
 @media(hover:none), (pointer:coarse) {
   .previewCue .hoverText {display:none}
   .previewCue .holdText {display:inline}
-}
-@media(prefers-color-scheme:dark) {
-  .media .previewing img {filter:drop-shadow(0 0 3px #ffffffe6) drop-shadow(0 0 12px #ffffff99)}
 }
 @media(prefers-reduced-motion:reduce) {
   .paired .face {transition:none}
