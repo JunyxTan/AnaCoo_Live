@@ -8,119 +8,10 @@
     return day >= '2026-12-28' && day <= '2027-02-18';
   }
 
-  function animateBorder(svg) {
-    // Trace the outside of the 360 × 480 arch with a 16-unit gap.
-    // Uniform distances keep the wave continuous around both lower corners.
-    const arch = Math.PI * 196, corner = Math.PI * 8;
-    const perimeter = arch + 600 + 2 * corner + 360;
-    const waves = 32, count = waves * 12;
-    const samples = Array.from({ length:count }, (_, i) => {
-      let s = i * perimeter / count;
-      function arc(x, y, radius, angle) {
-        const nx = Math.cos(angle), ny = Math.sin(angle);
-        return [x + radius*nx, y + radius*ny, nx, ny];
-      }
-      if (s < arch) return arc(180,180,196,Math.PI + s/196);
-      s -= arch;
-      if (s < 300) return [376,180+s,1,0];
-      s -= 300;
-      if (s < corner) return arc(360,480,16,s/16);
-      s -= corner;
-      if (s < 360) return [360-s,496,0,1];
-      s -= 360;
-      if (s < corner) return arc(0,480,16,Math.PI/2 + s/16);
-      return [-16,480-(s-corner),-1,0];
-    });
-    const line = svg.querySelector('#shangWave');
-    const glitter = svg.querySelector('.silkGlints');
-    const glints = Array.from(glitter.querySelectorAll('use[href="#shangDiamond"]'), element => ({element}));
-    const round = n => Math.round(n * 10) / 10;
-    const waveOffset = (i, phase) => 5.6 * Math.sin(i * waves * 2 * Math.PI / count - phase);
-    function draw(phase) {
-      let d = '';
-      let prevX, prevY;
-      for (let i = 0; i <= count; i++) {
-        const [x,y,nx,ny] = samples[i % count];
-        const offset = waveOffset(i, phase);
-        const px = x + nx*offset, py = y + ny*offset;
-        if (i === 0) {
-          const [lx,ly,dx,dy] = samples[count-1];
-          const last = waveOffset(-1, phase);
-          prevX = lx + dx*last;
-          prevY = ly + dy*last;
-          d = 'M'+round((prevX+px)/2)+' '+round((prevY+py)/2)+'Q';
-        } else {
-          d += round(prevX)+' '+round(prevY)+' '+round((prevX+px)/2)+' '+round((prevY+py)/2)+' ';
-        }
-        prevX = px;
-        prevY = py;
-      }
-      line.setAttribute('d', d+'Z');
-    }
-    // One brief flash per second. Keep each reflection on the wave at
-    // a fixed point along the perimeter until the whole group has faded.
-    let started, previousBeat = 0;
-    function flash(time, phase) {
-      const elapsed = time - started;
-      const beat = Math.floor(elapsed / 1000);
-      const age = elapsed % 1000;
-      if (beat < 1 || age >= 300) {
-        if (previousBeat) {
-          glitter.setAttribute('opacity', '0');
-          previousBeat = 0;
-        }
-        return;
-      }
-      glints.forEach((glint, j) => {
-        if (beat !== previousBeat) {
-          const slot = (j + .15 + Math.random() * .7) / glints.length;
-          glint.index = Math.floor(count * slot);
-          glint.size = .64 + Math.random() * .38;
-        }
-        const i = glint.index;
-        const [x,y,nx,ny] = samples[i];
-        const offset = waveOffset(i, phase);
-        glint.element.setAttribute('transform', 'translate('+round(x+nx*offset)+' '+round(y+ny*offset)+') scale('+glint.size+')');
-      });
-      previousBeat = beat;
-      const intensity = age < 70 ? age / 70 : (300 - age) / 230;
-      glitter.setAttribute('opacity', String(intensity));
-    }
-    const reduced = matchMedia('(prefers-reduced-motion: reduce)');
-    let frame, last = 0, visible = true;
-    function tick(time) {
-      if (time - last >= 32) {
-        const phase = time * 2 * Math.PI / 4800;
-        draw(phase);
-        flash(time, phase);
-        last = time;
-      }
-      frame = requestAnimationFrame(tick);
-    }
-    function refresh() {
-      cancelAnimationFrame(frame);
-      glitter.setAttribute('opacity', '0');
-      previousBeat = 0;
-      started = performance.now();
-      if (visible && !document.hidden && !reduced.matches) frame = requestAnimationFrame(tick);
-    }
-    draw(0);
-    if (root.IntersectionObserver) {
-      new IntersectionObserver(([entry]) => {
-        visible = entry.isIntersecting;
-        refresh();
-      }).observe(svg);
-    }
-    document.addEventListener('visibilitychange', refresh);
-    if (reduced.addEventListener) reduced.addEventListener('change', refresh);
-    else reduced.addListener(refresh);
-    refresh();
-  }
-
   function mount() {
     const sheet = document.createElement('link');
     sheet.rel = 'stylesheet';
-    sheet.href = 'assets/shang/style.css?v=glint12';
+    sheet.href = 'assets/shang/style.css?v=inset13';
     document.head.appendChild(sheet);
 
     document.querySelectorAll('.nav-links, #mobileMenu .wrap').forEach(nav => {
@@ -226,7 +117,6 @@
         <div class="silkWindow">
           <img class="dressPreview" src="assets/shang/cheongsam.webp" width="1086" height="1448" alt="Lilac floral silk cheongsam">
           <img class="others" src="assets/shang/shang-products.webp" width="1881" height="836" fetchpriority="high" alt="Burgundy embroidered Xiangyun silk waistcoat">
-        </div>
           <svg class="silkFiligree" aria-hidden="true" focusable="false" viewBox="0 0 360 480" preserveAspectRatio="none" fill="none">
             <defs>
               <linearGradient id="shangWire" x1="0" x2="0" y1="0" y2="1">
@@ -235,7 +125,23 @@
                 <stop offset=".65" stop-color="#b6792a"/><stop offset=".81" stop-color="#efc879"/>
                 <stop offset="1" stop-color="#b77d2c"/>
               </linearGradient>
-              <path id="shangWave"/>
+              <!-- Mirror the fixed half-wave for matching curves on both sides. -->
+              <path id="shangHalfWave" d="
+                M180 5.75 C187.6 5.75 194.64 12.73 201.9 13.69 C209.15 14.64 217.76 9.72 225.1 11.69
+                C232.44 13.66 237.43 22.22 244.2 25.02 C250.96 27.82 260.54 25.29 267.12 29.1 C273.71 32.9 276.31 42.46 282.12 46.91
+                C287.93 51.37 297.84 51.41 303.21 56.79 C308.59 62.16 308.63 72.07 313.09 77.88 C317.54 83.69 327.1 86.29 330.9 92.87
+                C334.71 99.46 332.18 109.04 334.98 115.8 C337.78 122.57 346.34 127.56 348.31 134.9 C350.28 142.24 345.36 150.85 346.31 158.1
+                C347.27 165.36 354.25 172.4 354.25 180 C354.25 187.78 347.75 195.56 347.75 203.33 C347.75 211.11 354.25 218.89 354.25 226.67
+                C354.25 234.44 347.75 242.22 347.75 250 C347.75 257.78 354.25 265.56 354.25 273.33 C354.25 281.11 347.75 288.89 347.75 296.67
+                C347.75 304.44 354.25 312.22 354.25 320 C354.25 327.78 347.75 335.56 347.75 343.33 C347.75 351.11 354.25 358.89 354.25 366.67
+                C354.25 374.44 347.75 382.22 347.75 390 C347.75 397.78 354.25 405.56 354.25 413.33 C354.25 421.11 347.75 428.89 347.75 436.67
+                C347.75 444.44 354.25 452.22 354.25 460 A14.25 14.25 0 0 1 340 474.25 C332.38 474.25 324.76 467.75 317.14 467.75
+                C309.52 467.75 301.9 474.25 294.29 474.25 C286.67 474.25 279.05 467.75 271.43 467.75 C263.81 467.75 256.19 474.25 248.57 474.25
+                C240.95 474.25 233.33 467.75 225.71 467.75 C218.1 467.75 210.48 474.25 202.86 474.25 C195.24 474.25 187.62 467.75 180 467.75"/>
+              <g id="shangWave">
+                <use href="#shangHalfWave"/>
+                <use href="#shangHalfWave" transform="translate(360 0) scale(-1 1)"/>
+              </g>
               <radialGradient id="shangHalo">
                 <stop stop-color="#fff"/><stop offset=".36" stop-color="#f5fcff" stop-opacity=".78"/>
                 <stop offset=".72" stop-color="#c9e8ff" stop-opacity=".32"/>
@@ -248,12 +154,19 @@
                 <path d="M-11 0 0 -1.2 11 0 0 1.2Z" fill="white"/>
               </g>
             </defs>
-            <use href="#shangWave" stroke="url(#shangWire)" stroke-width="2.7"/>
+            <use href="#shangWave" stroke="url(#shangWire)" stroke-width="2"/>
             <g class="silkGlints" opacity="0">
               <use href="#shangWave" stroke="#fff" stroke-width=".95" opacity=".72"/>
-              ${'<use href="#shangDiamond"/>'.repeat(7)}
+              <use href="#shangDiamond" transform="translate(92.88 29.1) scale(.76)"/>
+              <use href="#shangDiamond" transform="translate(267.12 29.1) scale(.76)"/>
+              <use href="#shangDiamond" transform="translate(12.25 203.33) scale(.68)"/>
+              <use href="#shangDiamond" transform="translate(347.75 203.33) scale(.68)"/>
+              <use href="#shangDiamond" transform="translate(12.25 390) scale(.8)"/>
+              <use href="#shangDiamond" transform="translate(347.75 390) scale(.8)"/>
+              <use href="#shangDiamond" transform="translate(180 467.75) scale(.8)"/>
             </g>
           </svg>
+        </div>
         </div><figcaption>
         <span class="visual-note" data-en="AI illustration" data-zh="AI 款式示意图" data-ms="Pratonton AI">AI illustration</span>
         <a href="https://www.instagram.com/reel/DEWbgCQvG3F/?lqvp=M2h5ZWJvbWRqZjdq" rel="noopener noreferrer" target="_blank"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="10"/>
@@ -338,7 +251,6 @@
      folds.forEach(other=>{if(other!==el)other.open=false});
      switchProduct(Number(el.dataset.look));
     }));
-    animateBorder(document.querySelector('.silkFiligree'));
     return () => switchProduct(look);
   }
 
