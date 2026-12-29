@@ -48,19 +48,36 @@
     {"id": "sh24", "category": "top", "photos": ["24"], "name": ["Amber Medallion Top", "团花立领上衣", "Baju Medali Jingga"], "colour": ["Burnt orange", "橙棕色", "Jingga gelap"]}
   ];
   const languages = ['en', 'zh', 'ms'];
-  function enquiry(item, lang, size, alter) {
+  // Stock is shared by all languages and all views of a style. Unlisted styles
+  // are enquiry-only, never confirmed in stock.
+  function stockList(codes) {
+    if (!Array.isArray(codes)) throw new Error('Expected an array of SH references');
+    return new Set(codes.map(code => String(code).trim().toLowerCase()));
+  }
+
+  function listedItems(filter, saved, unavailable) {
+    return items.filter(item => filter === 'all' || filter === item.category ||
+      (filter === 'saved' && saved.has(item.id)))
+      .sort((a,b) => Number(unavailable.has(a.id)) - Number(unavailable.has(b.id)));
+  }
+
+  function enquiry(item, lang, alter, soldOut) {
     const i = languages.indexOf(lang);
     const piece = item.name[i] + ' · ' + item.colour[i] + ' · ' + item.id.toUpperCase();
     const link = 'https://anacoo.com/shang/#' + item.id;
-    const question = [
-      'Hi AnaCoo, I’m interested in this SHANG piece · ' + piece + '. Could you confirm the price, measurements and availability' + (size ? ' in size ' + size : ' and help me choose a size') + '?' + (alter ? ' Could you also advise on alterations?' : ''),
-      '您好，我想了解裳 SHANG 的这件服饰（' + piece + '）。请问价格、尺寸和' + (size ? size + ' 码的库存如何？' : '库存如何？可以帮我选码吗？') + (alter ? '也想咨询能否修改尺寸。' : ''),
-      'Hai AnaCoo, saya berminat dengan pakaian SHANG ini, ' + piece + '. Boleh saya tahu harga, ukuran dan ketersediaan' + (size ? ' saiz ' + size + '?' : '? Boleh bantu saya memilih saiz?') + (alter ? ' Boleh saya tanya tentang khidmat ubah suai juga?' : '')
-    ][i];
-    return 'https://wa.me/6587857890?text=' + encodeURIComponent(question + '\n' + link);
+    const question = soldOut ? [
+      'Hi AnaCoo, I saw that ' + piece + ' is sold out. Do you have any similar SHANG styles?',
+      '您好，裳 SHANG 的这款服饰（' + piece + '）已售罄。请问有类似款式吗？',
+      'Hai AnaCoo, ' + piece + ' sudah habis dijual. Ada rekaan SHANG yang serupa?'
+    ] : [
+      'Hi AnaCoo, I’m interested in this SHANG piece · ' + piece + '. Could you confirm the price and which sizes and colours are available?' + (alter ? ' Could you also advise on alterations?' : ''),
+      '您好，我想了解裳 SHANG 的这款服饰（' + piece + '）。请问价格是多少？目前有哪些尺码和颜色？' + (alter ? '也想咨询能否修改尺寸。' : ''),
+      'Hai AnaCoo, saya berminat dengan ' + piece + ' daripada SHANG. Boleh saya tahu harga, saiz dan warna yang masih ada?' + (alter ? ' Boleh saya tanya tentang khidmat ubah suai juga?' : '')
+    ];
+    return 'https://wa.me/6587857890?text=' + encodeURIComponent(question[i] + '\n' + link);
   }
   if (typeof module === 'object' && module.exports) {
-    module.exports = { items, languages, enquiry, categories };
+    module.exports = { items, languages, enquiry, categories, stockList, listedItems };
     return;
   }
 
@@ -68,6 +85,8 @@
   const dialog = $('dialog');
   const popUp = AnaCooShang.isActive(AnacooVacationRules.businessDay(new Date()));
   const saved = new Set();
+  let unavailable = new Set();
+  let loadingStock = false;
   let lang = 'en';
   let filter = 'all';
   try {
@@ -81,8 +100,11 @@
   const savedLabel = () => tr('Saved','已收藏','Disimpan');
   const ref = item => tr(...categories[item.category]) + ' · ' + item.id.toUpperCase();
   const src = (id, small = false) => '/assets/shang/looks/' + id + (small ? '-small' : '') + '.png';
+  const soldLabel = () => tr('Sold out','已售罄','Habis dijual');
+  const reference = () => tr('Images are for reference only.','图片仅供参考。','Gambar untuk rujukan sahaja.');
+  const limited = () => tr('Limited sizes and colours available.','尺码和颜色有限。','Pilihan saiz dan warna terhad.');
   const photo = (item, full = false) => `<span class="photo">
-    <img src="${src(item.photos[0], !full)}" alt="${tr(...item.colour)} · ${tr(...item.name)}"
+    <img data-view="${item.photos[0]}" src="${src(item.photos[0], !full)}" alt="${tr(...item.colour)} · ${tr(...item.name)}"
       ${full ? '' : 'loading="lazy"'} decoding="async">
   </span>`;
 
@@ -116,15 +138,15 @@
     $('#saved').setAttribute('aria-label', savedLabel() + ' (' + saved.size + ')');
     $('#saved').setAttribute('aria-pressed',showingSaved);
     $('h1').innerHTML = showingSaved ? tr('Saved <i>pieces</i>','我的收藏','Koleksi <i>disimpan</i>') : tr('The <i>Festive</i> Edit','新春精选','Koleksi <i>Perayaan</i>');
-    $('.intro p').textContent = showingSaved ? tr('Your favourites on this device.','您在此设备上收藏的款式。','Pilihan anda pada peranti ini.') :
-      tr('Explore the collection and ask AnaCoo about fabric, fit and availability.','浏览系列，向 AnaCoo 咨询面料、尺码及库存。','Terokai koleksi dan tanya AnaCoo tentang fabrik, saiz dan stok.');
+    $('.intro p').textContent = reference() + ' ' + limited();
     const filters = [['all',all()], ...Object.entries(categories).map(([key,names]) => [key,tr(...names)])];
     $('nav').innerHTML = Array.from(filters, ([key,title]) =>
       `<button data-filter="${key}" aria-pressed="${key === filter}">${title}</button>`).join('');
-    const visible = items.filter(item => filter === 'all' || filter === item.category || (showingSaved && saved.has(item.id)));
+    const visible = listedItems(filter, saved, unavailable);
     $('.grid').innerHTML = visible.map(item => `<article>
       <button class="card" data-open="${item.id}" aria-haspopup="dialog">
-        ${photo(item)}<span class="eyebrow">${ref(item)}</span>
+        <span class="productView">${photo(item)}${unavailable.has(item.id) ? '<span class="sold">' + soldLabel() + '</span>' : ''}</span>
+        <span class="eyebrow">${ref(item)}</span>
         <span class="title">${tr(...item.name)}</span>
         <span class="hint">${tr(...item.colour)} <b aria-hidden="true">→</b></span>
       </button>
@@ -138,6 +160,7 @@
   function showPiece() {
     const item = items.find(entry => '#' + entry.id === location.hash);
     if (!item) { if (dialog.open) dialog.close(); return; }
+    const soldOut = unavailable.has(item.id);
     $('.detail').innerHTML = `<div class="media">
       <button aria-label="${tr('Zoom garment detail','放大细节','Zum butiran pakaian')}" aria-pressed="false" id="zoom">
         ${photo(item, true)}
@@ -149,20 +172,16 @@
       </div>
       <div class="info"><div class="eyebrow">${ref(item)}</div>
       <h2 id="name">${tr(...item.name)}</h2>
-      <div>${tr(...item.colour)} · ${tr('Price on request','询价','Tanya harga')}</div>
-      <p class="story">${tr('Ask us about the fabric, garment measurements and sizes available for this piece.','请向我们咨询这款服饰的面料、成衣尺寸及可选尺码。','Tanya kami tentang fabrik, ukuran pakaian dan saiz yang tersedia.')}</p>
-      <span class="fine">${tr("AI-retouched photo. Colours and fine details may vary.","图片经 AI 修饰，颜色和细节请以实物为准。","Foto disunting dengan AI. Warna dan butiran mungkin berbeza.")}</span>
-      <div class="sizes">
-        <div id="preferred">${tr('Preferred size','意向尺码','Saiz pilihan')}</div>
-        <div class="choices" role="group" aria-labelledby="preferred">
-          ${['S','M','L','XL',''].map(size => `<button data-size="${size}" aria-pressed="${!size}">${size || tr('Unsure','不确定','Tidak pasti')}</button>`).join('')}
-        </div>
-        <label><input type="checkbox" id="alter">${tr('Ask about alterations too','同时咨询衣物修改','Tanya juga tentang ubah suai')}</label>
+      <div>${tr(...item.colour)} · ${soldOut ? '<strong>' + soldLabel() + '</strong>' : tr('Price on request','询价','Tanya harga')}</div>
+      <p class="story">${soldOut ? tr('This style has sold out. Ask us about similar pieces.', '此款已售罄。欢迎咨询相似款式。', 'Rekaan ini sudah habis dijual. Tanya kami tentang rekaan serupa.') : limited()}</p>
+      <span class="fine">${reference()} ${tr('AI retouching may affect colours and fine details.','图片经 AI 修饰，颜色和细节请以实物为准。','Suntingan AI boleh mempengaruhi warna dan butiran halus.')}</span>
+      <div class="enquiry">
+        ${soldOut ? '' : '<label><input type="checkbox" id="alter">' + tr('Ask about alterations too','同时咨询衣物修改','Tanya juga tentang ubah suai') + '</label>'}
+        <a class="cta" target="_blank" rel="noopener noreferrer">${soldOut ? tr('Ask about similar styles on WhatsApp','通过 WhatsApp 咨询相似款式','Tanya rekaan serupa di WhatsApp') : tr('Enquire on WhatsApp','通过 WhatsApp 咨询','Tanya melalui WhatsApp')} →</a>
       </div>
-      <a class="cta" target="_blank" rel="noopener noreferrer">${tr('Enquire on WhatsApp','通过 WhatsApp 咨询','Tanya melalui WhatsApp')} →</a>
       <span class="fine">${tr('Review your message in WhatsApp before sending.','您可在 WhatsApp 确认内容后再发送。','Semak mesej di WhatsApp sebelum menghantar.')}</span></div>`;
     const update = () => {
-      $('.cta').href = enquiry(item, lang, $('.choices [aria-pressed=true]').dataset.size, $('#alter').checked);
+      $('.cta').href = enquiry(item, lang, $('#alter')?.checked, soldOut);
     };
     $('#zoom').onclick = e => e.currentTarget.setAttribute('aria-pressed',$('#zoom .photo').classList.toggle('zoom'));
     const gallery = $('.gallery');
@@ -170,21 +189,42 @@
       if (!e.target.matches('button')) return;
       for (const b of gallery.children) b.setAttribute('aria-pressed', b === e.target);
       const img = $('#zoom img');
-      img.src = src(item.photos[e.target.dataset.shot]);
+      img.dataset.view = item.photos[e.target.dataset.shot];
+      img.src = src(img.dataset.view);
       img.alt = tr(...item.name) + ' · ' + e.target.textContent;
       $('#zoom').setAttribute('aria-pressed', 'false');
       $('#zoom .photo').classList.remove('zoom');
     };
-    $('.choices').onclick = e => {
-      if (!e.target.matches('button')) return;
-      for (const button of $('.choices').children) button.setAttribute('aria-pressed',button === e.target);
-      update();
-    };
-    $('#alter').onchange = update;
+    if (!soldOut) $('#alter').onchange = update;
     update();
     if (!dialog.open) dialog.showModal();
     dialog.scrollTop = 0;
   }
+
+  // Recheck when a customer returns from WhatsApp or restores a cached page.
+  async function refreshStock() {
+    if (loadingStock) return;
+    loadingStock = true;
+    try {
+      const response = await fetch('/assets/shang/sold-out.json', {cache:'no-store'});
+      if (!response.ok) return;
+      const next = stockList(await response.json());
+      if (next.size === unavailable.size && [...next].every(id => unavailable.has(id))) return;
+      const openId = location.hash.slice(1);
+      const changed = unavailable.has(openId) !== next.has(openId);
+      unavailable = next;
+      render();
+      if (dialog.open && changed) showPiece();
+    } catch (_) {
+      // Keep the last known list. No enquiry implies a reservation.
+    } finally {
+      loadingStock = false;
+    }
+  }
+  window.addEventListener('pageshow', event => { if (event.persisted) refreshStock(); });
+  document.addEventListener('visibilitychange', () => {
+    if (!document.hidden) refreshStock();
+  });
 
   $('#language').onchange = e => {
     lang = e.target.value;
@@ -215,6 +255,7 @@
     if (location.hash && !dialog.open) history.replaceState(null, '', location.pathname + location.search);
   };
   window.addEventListener('hashchange', showPiece);
+  refreshStock();
   translate();
   showPiece();
 })();
