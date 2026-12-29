@@ -148,6 +148,7 @@ footer {font-size:14px}
 }
 .media .photo {max-height:77dvh}
 .photo img {padding:11% 9%;object-position:50% 68%;filter:drop-shadow(0 9px 7px #48211026)}
+.photo.full-length img {padding:6% 5%;object-position:center}
 #zoom .photo.zoom {cursor:zoom-out}
 @media(max-width:740px){
   .media .photo {width:100%}
@@ -227,7 +228,8 @@ footer {font-size:14px}
 }
 
 .filters {display:flex;justify-content:center;align-items:center;gap:30px;margin:22px auto 24px}
-.filters nav {margin:0}
+.filters nav {margin:0;flex-wrap:wrap;gap:6px clamp(14px,2vw,30px)}
+.filters nav button {white-space:nowrap}
 .colourPicker:not([hidden]) {display:inline-flex;align-items:center;gap:8px;padding-left:26px;position:relative}
 .colourPicker::before {content:"";position:absolute;background:var(--line);height:18px;width:1px;left:0}
 .colourPicker::after {
@@ -245,10 +247,15 @@ footer {font-size:14px}
 .colourPicker[data-colour=black] {--swatch:#353236}
 #colour {cursor:pointer;field-sizing:content;max-width:100%;padding:11px 4px 11px 22px;color:var(--wine)}
 #colour:focus-visible {outline:2px solid var(--gold);outline-offset:2px}
-@media(max-width:740px) {
+@media(max-width:960px) {
   .filters {flex-direction:column;gap:3px;margin:12px auto}
   .colourPicker:not([hidden]) {padding:0;font-size:13px}
   .colourPicker::before {display:none}
   .colourPicker::after {left:0}
   #colour {min-height:42px}
+}
+
+@media(max-width:620px) {
+  .filters nav {display:grid;grid-template-columns:repeat(3,1fr);width:100%;gap:0 4px;justify-items:center}
+  .filters nav button {min-height:40px;padding:5px 1px;font-size:clamp(11px,3.15vw,13px)}
 }

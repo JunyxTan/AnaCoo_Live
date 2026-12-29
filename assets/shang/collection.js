@@ -4,6 +4,8 @@
   // Each translated field is ordered English, Chinese, Malay.
   // SH numbers are AnaCoo photo references, independent of supplier SKUs.
   const categories = {
+    cheongsam: ['Cheongsams', '旗袍', 'Cheongsam'],
+    dress: ['Dresses & Skirts', '连衣裙与半裙', 'Gaun & Skirt'],
     vest: ['Vests', '马甲', 'Ves'],
     top: ['Tops', '上衣', 'Baju'],
     longSleeve: ['Long Sleeve', '长袖', 'Lengan Panjang']
@@ -20,40 +22,59 @@
   };
   // Display order runs from festive reds through cool shades to neutrals.
   const items = [
+    {"id": "sh62", "family": "red", "category": "cheongsam", "photos": ["62"], "name": ["Peony Cheongsam", "牡丹旗袍", "Cheongsam Peoni"], "colour": ["Ruby red", "宝石红", "Merah delima"]},
+    {"id": "sh53", "family": "red", "category": "cheongsam", "photos": ["53"], "name": ["Golden Blossom Cheongsam", "金花旗袍", "Cheongsam Bunga Emas"], "colour": ["Deep red", "深红色", "Merah tua"]},
+    {"id": "sh71", "family": "red", "category": "cheongsam", "photos": ["71"], "name": ["Flowering Branch Cheongsam", "繁花枝叶旗袍", "Cheongsam Ranting Berbunga"], "colour": ["Vermilion", "朱红色", "Merah jingga"]},
+    {"id": "sh64", "family": "red", "category": "cheongsam", "photos": ["64"], "name": ["Festival Bloom Cheongsam", "锦花纹旗袍", "Cheongsam Bunga Perayaan"], "colour": ["Red & gold", "红金色", "Merah dan emas"]},
     {"id": "sh32", "family": "red", "category": "longSleeve", "photos": ["32"], "name": ["Golden Leaf Top", "金叶盘扣上衣", "Baju Daun Emas"], "colour": ["Ruby red", "宝石红", "Merah delima"]},
     {"id": "sh08", "family": "red", "category": "longSleeve", "photos": ["08", "09"], "name": ["Crimson Collar Top", "绛红翻领上衣", "Baju Berkolar Merah"], "colour": ["Scarlet", "朱红色", "Merah terang"]},
     {"id": "sh10", "family": "red", "category": "longSleeve", "photos": ["10"], "name": ["Contrast Piping Top", "撞色滚边上衣", "Baju Tepi Kontras"], "colour": ["Bright red", "正红色", "Merah terang"]},
     {"id": "sh18", "family": "red", "category": "vest", "photos": ["18"], "name": ["Ruby Knot Waistcoat", "红色盘扣马甲", "Ves Simpulan Delima"], "colour": ["Wine red", "酒红色", "Merah wain"]},
     {"id": "sh31", "family": "red", "category": "vest", "photos": ["31"], "name": ["Mosaic Waistcoat", "几何团花马甲", "Ves Mozek"], "colour": ["Red & gold", "红金色", "Merah dan emas"]},
     {"id": "sh46", "family": "red", "category": "vest", "photos": ["46", "47"], "name": ["Red Trim Scallop Vest", "红边波浪马甲", "Ves Beralun Tepi Merah"], "colour": ["Rose & red", "玫瑰红拼深红", "Merah mawar"]},
+    {"id": "sh60", "family": "pink", "category": "cheongsam", "photos": ["60"], "name": ["Rose Garden Cheongsam", "玫瑰花园旗袍", "Cheongsam Taman Mawar"], "colour": ["Rose pink", "玫瑰粉", "Merah jambu"]},
     {"id": "sh11", "family": "pink", "category": "longSleeve", "photos": ["11", "12"], "name": ["Hooded Floral Top", "花园连帽上衣", "Baju Bunga Bertudung"], "colour": ["Coral pink", "珊瑚粉", "Merah jambu karang"]},
     {"id": "sh06", "family": "pink", "category": "top", "photos": ["06"], "name": ["Copper Blossom Blouse", "铜色花卉上衣", "Blaus Bunga Tembaga"], "colour": ["Rose copper", "玫瑰铜", "Tembaga mawar"]},
     {"id": "sh25", "family": "pink", "category": "top", "photos": ["25"], "name": ["Blush Mandarin Blouse", "粉色立领上衣", "Blaus Kolar Mandarin"], "colour": ["Blush pink", "浅粉色", "Merah jambu muda"]},
     {"id": "sh42", "family": "pink", "category": "vest", "photos": ["42", "43"], "name": ["Pastel Landscape Vest", "山水花卉马甲", "Ves Landskap Pastel"], "colour": ["Blush & sky blue", "粉色拼天蓝", "Merah jambu dan biru muda"]},
+    {"id": "sh65", "family": "gold", "category": "cheongsam", "photos": ["65"], "name": ["Diamond Motif Cheongsam", "菱纹旗袍", "Cheongsam Corak Belah Ketupat"], "colour": ["Burnt orange", "橙红色", "Jingga tua"]},
+    {"id": "sh59", "family": "gold", "category": "cheongsam", "photos": ["59"], "name": ["Butterfly Cheongsam", "蝶舞旗袍", "Cheongsam Rama-rama"], "colour": ["Golden ochre", "赭金色", "Kuning keemasan"]},
+    {"id": "sh57", "family": "gold", "category": "cheongsam", "photos": ["57"], "name": ["Folding Fan Cheongsam", "折扇纹旗袍", "Cheongsam Corak Kipas"], "colour": ["Champagne", "香槟色", "Champagne"]},
     {"id": "sh24", "family": "gold", "category": "top", "photos": ["24"], "name": ["Amber Medallion Top", "团花立领上衣", "Baju Medali Jingga"], "colour": ["Burnt orange", "橙棕色", "Jingga gelap"]},
     {"id": "sh23", "family": "gold", "category": "top", "photos": ["23"], "name": ["Trailing Vine Top", "藤蔓斜襟上衣", "Baju Sulur Bunga"], "colour": ["Ochre & blue", "赭黄配蓝", "Kuning tua dan biru"]},
     {"id": "sh07", "family": "gold", "category": "top", "photos": ["07"], "name": ["Golden Blossom Blouse", "金色小花上衣", "Blaus Bunga Kuning"], "colour": ["Mustard", "芥末黄", "Kuning sawi"]},
     {"id": "sh26", "family": "gold", "category": "top", "photos": ["26"], "name": ["Golden Butterfly Top", "金蝶斜襟上衣", "Baju Rama-rama Emas"], "colour": ["Sunflower yellow", "向日葵黄", "Kuning terang"]},
     {"id": "sh44", "family": "gold", "category": "vest", "photos": ["44", "45"], "name": ["Gilded Floral Vest", "金边花卉马甲", "Ves Bunga Tepi Emas"], "colour": ["Yellow & ivory", "黄色拼象牙白", "Kuning dan gading"]},
+    {"id": "sh66", "family": "green", "category": "cheongsam", "photos": ["66"], "name": ["Bird & Cloud Cheongsam", "云鸟纹旗袍", "Cheongsam Burung dan Awan"], "colour": ["Jade green", "翡翠绿", "Hijau jed"]},
+    {"id": "sh69", "family": "green", "category": "cheongsam", "photos": ["69"], "name": ["Songbird Cheongsam", "花鸟旗袍", "Cheongsam Burung dan Bunga"], "colour": ["Turquoise", "绿松石色", "Biru firus"]},
+    {"id": "sh58", "family": "green", "category": "vest", "photos": ["58"], "name": ["Beaded Blossom Vest", "珠绣花卉马甲", "Ves Bunga Bermanik"], "colour": ["Forest green", "森林绿", "Hijau hutan"]},
     {"id": "sh40", "family": "green", "category": "vest", "photos": ["40", "41"], "name": ["Butterfly Garden Vest", "花蝶波边马甲", "Ves Taman Rama-rama"], "colour": ["Mint green", "薄荷绿", "Hijau pudina"]},
     {"id": "sh34", "family": "green", "category": "top", "photos": ["34", "35"], "name": ["Floral Yoke Blouse", "花卉圆领上衣", "Blaus Kolar Bunga"], "colour": ["Emerald", "祖母绿", "Hijau zamrud"]},
     {"id": "sh29", "family": "green", "category": "vest", "photos": ["29"], "name": ["Contrast Border Vest", "彩边斜襟马甲", "Ves Tepi Berwarna"], "colour": ["Forest green", "森林绿", "Hijau hutan"]},
     {"id": "sh20", "family": "green", "category": "top", "photos": ["20"], "name": ["Diamond Check Top", "菱格短袖上衣", "Baju Corak Berlian"], "colour": ["Green & black", "绿黑色", "Hijau dan hitam"]},
     {"id": "sh21", "family": "green", "category": "top", "photos": ["21"], "name": ["Mandarin Collar Top", "立领盘扣上衣", "Baju Kolar Mandarin"], "colour": ["Deep teal", "深青色", "Hijau kebiruan"]},
+    {"id": "sh54", "family": "blue", "category": "cheongsam", "photos": ["54"], "name": ["Ink Blossom Cheongsam", "水墨花枝旗袍", "Cheongsam Bunga Dakwat"], "colour": ["Blue & ivory", "蓝白色", "Biru dan gading"]},
+    {"id": "sh67", "family": "blue", "category": "cheongsam", "photos": ["67"], "name": ["Gilded Motif Cheongsam", "金纹旗袍", "Cheongsam Corak Emas"], "colour": ["Navy blue", "藏青色", "Biru tua"]},
+    {"id": "sh68", "family": "blue", "category": "dress", "photos": ["68"], "name": ["Cherry A-Line Dress", "樱桃斜褶连衣裙", "Gaun Kembang Ceri"], "colour": ["Indigo blue", "靛蓝色", "Biru nila"]},
     {"id": "sh17", "family": "blue", "category": "top", "photos": ["17"], "name": ["Turquoise Motif Shirt", "蓝色翻领衬衫", "Kemeja Bermotif"], "colour": ["Turquoise", "孔雀蓝", "Biru firus"]},
     {"id": "sh13", "family": "blue", "category": "longSleeve", "photos": ["13"], "name": ["Medallion Cuff Top", "团花拼袖上衣", "Baju Medali Lengan Emas"], "colour": ["Silver blue & gold", "银蓝配金", "Biru perak dan emas"]},
     {"id": "sh27", "family": "blue", "category": "vest", "photos": ["27", "28"], "name": ["Woodland Waistcoat", "林间马甲", "Ves Rimba"], "colour": ["Midnight blue", "深蓝色", "Biru tua"]},
     {"id": "sh51", "family": "blue", "category": "vest", "photos": ["51", "52"], "name": ["Blossom Button Vest", "花卉红扣马甲", "Ves Bunga Butang Merah"], "colour": ["Navy", "藏蓝色", "Biru navy"]},
+    {"id": "sh70", "family": "purple", "category": "cheongsam", "photos": ["70"], "name": ["Watercolour Cheongsam", "水彩花卉旗袍", "Cheongsam Bunga Cat Air"], "colour": ["Lilac", "丁香紫", "Ungu lembut"]},
+    {"id": "sh61", "family": "purple", "category": "dress", "photos": ["61"], "name": ["Blossom Vest & Skirt", "花饰马甲与长裙", "Ves Bunga dan Skirt"], "colour": ["Plum", "梅紫色", "Ungu plum"]},
     {"id": "sh01", "family": "purple", "category": "vest", "photos": ["01", "02"], "name": ["Medallion Waistcoat", "团花马甲", "Ves Medali"], "colour": ["Mulberry", "桑紫色", "Ungu beri"]},
     {"id": "sh03", "family": "purple", "category": "vest", "photos": ["03"], "name": ["Mandala Waistcoat", "团纹立领马甲", "Ves Mandala"], "colour": ["Plum", "梅紫色", "Ungu plum"]},
     {"id": "sh15", "family": "purple", "category": "vest", "photos": ["15", "16"], "name": ["Floral Scallop Vest", "花卉波边马甲", "Ves Bunga Beralun"], "colour": ["Lavender", "薰衣草紫", "Ungu lembut"]},
     {"id": "sh30", "family": "purple", "category": "vest", "photos": ["30"], "name": ["Gilt Pattern Vest", "金纹圆领马甲", "Ves Corak Emas"], "colour": ["Lilac & gold", "淡紫配金", "Ungu dan emas"]},
+    {"id": "sh63", "family": "neutral", "category": "cheongsam", "photos": ["63"], "name": ["Watercolour Dot Cheongsam", "彩色圆点旗袍", "Cheongsam Polka Warna-warni"], "colour": ["Ivory", "象牙白", "Putih gading"]},
     {"id": "sh38", "family": "neutral", "category": "top", "photos": ["38", "39"], "name": ["Golden Bloom Top", "金花无袖上衣", "Baju Bunga Emas"], "colour": ["Champagne", "香槟金", "Emas champagne"]},
     {"id": "sh49", "family": "neutral", "category": "vest", "photos": ["49", "50"], "name": ["Panda & Bamboo Vest", "熊猫竹叶马甲", "Ves Panda dan Buluh"], "colour": ["Cream", "奶油白", "Krim"]},
     {"id": "sh36", "family": "neutral", "category": "top", "photos": ["36", "37"], "alternate": "detail", "name": ["Garden Border Top", "花朵饰边上衣", "Baju Bunga Bertepi"], "colour": ["Ivory", "象牙白", "Gading"]},
     {"id": "sh48", "family": "neutral", "category": "top", "photos": ["48"], "name": ["Ruffle Collar Blouse", "荷叶领上衣", "Blaus Kolar Beropol"], "colour": ["Ivory", "象牙白", "Gading"]},
     {"id": "sh14", "family": "neutral", "category": "longSleeve", "photos": ["14"], "name": ["Red Blossom Cuff Top", "红花袖口上衣", "Baju Bunga Merah"], "colour": ["White", "白色", "Putih"]},
     {"id": "sh04", "family": "neutral", "category": "vest", "photos": ["04", "05"], "name": ["Floral Vine Vest", "藤花马甲", "Ves Sulur Bunga"], "colour": ["Pearl white", "珍珠白", "Putih mutiara"]},
+    {"id": "sh55", "family": "black", "category": "cheongsam", "photos": ["55"], "name": ["Amber Blossom Cheongsam", "琥珀花影旗袍", "Cheongsam Bunga Ambar"], "colour": ["Black & amber", "黑色配琥珀色", "Hitam dan ambar"]},
+    {"id": "sh56", "family": "black", "category": "cheongsam", "photos": ["56"], "name": ["Peony Medallion Cheongsam", "团花牡丹旗袍", "Cheongsam Medallion Peoni"], "colour": ["Black & gold", "黑金色", "Hitam dan emas"]},
     {"id": "sh19", "family": "black", "category": "vest", "photos": ["19"], "name": ["Red Knot Waistcoat", "红结马甲", "Ves Simpulan Merah"], "colour": ["Charcoal", "炭灰色", "Kelabu arang"]},
     {"id": "sh33", "family": "black", "category": "longSleeve", "photos": ["33"], "name": ["Peacock Bloom Top", "孔雀花卉上衣", "Baju Merak Berbunga"], "colour": ["Black", "黑色", "Hitam"]},
     {"id": "sh22", "family": "black", "category": "top", "photos": ["22"], "name": ["Butterfly Top", "蝴蝶纹上衣", "Baju Rama-rama"], "colour": ["Black & teal", "黑色配青绿", "Hitam dan hijau"]}
@@ -190,7 +211,8 @@
   function photo(item, full = false) {
     const [front, other] = item.photos;
     const view = alternateView(item);
-    return `<span class="photo${view ? ' paired preview-' + view : ''}">
+    const fullLength = item.category === 'cheongsam' || item.category === 'dress';
+    return `<span class="photo${fullLength ? ' full-length' : ''}${view ? ' paired preview-' + view : ''}">
       <span class="face"><img data-view="${front}" src="${src(front, !full)}" alt="${tr(...item.colour)} · ${tr(...item.name)}"
         ${full ? '' : 'loading="lazy"'} decoding="async"></span>
       ${view ? `<span class="face alternate" aria-hidden="true"><img data-view="${other}" data-alternate="${src(other)}" alt="" decoding="async"></span>` : ''}
