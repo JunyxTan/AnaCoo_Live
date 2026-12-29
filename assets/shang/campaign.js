@@ -8,10 +8,33 @@
     return day >= '2026-12-28' && day <= '2027-02-18';
   }
 
+  function placeGlints(trim) {
+    const rim = trim.querySelector('.silkRim');
+    const group = trim.querySelector('.silkGlints');
+    const glints = [...group.querySelectorAll('use')];
+    const span = rim.getTotalLength() / glints.length;
+    const offsets = glints.map(() => Math.random());
+
+    // Keep one glint per section of the rim. A fractional turn within
+    // each section guarantees a fresh spot with room between neighbours.
+    function scatter() {
+      glints.forEach((glint, i) => {
+        offsets[i] = (offsets[i] + .25 + .5 * Math.random()) % 1;
+        const distance = (i + .12 + .76 * offsets[i]) * span;
+        const {x, y} = rim.getPointAtLength(distance);
+        const scale = .62 + .26 * Math.random();
+        glint.setAttribute('transform', 'translate('+x+' '+y+') scale('+scale+')');
+      });
+    }
+    scatter();
+    // The animation is fully transparent on both sides of this boundary.
+    group.addEventListener('animationiteration', scatter);
+  }
+
   function mount() {
     const sheet = document.createElement('link');
     sheet.rel = 'stylesheet';
-    sheet.href = 'assets/shang/style.css?v=arch19';
+    sheet.href = 'assets/shang/style.css?v=glow20';
     document.head.appendChild(sheet);
 
     document.querySelectorAll('.nav-links, #mobileMenu .wrap').forEach(nav => {
@@ -138,17 +161,13 @@
                 <path d="M-11 0 0 -1.2 11 0 0 1.2Z" fill="white"/>
               </g>
             </defs>
-            <path d="M151 -6 A188 188 0 0 0 -8 179 V488 H368 V179 A188 188 0 0 0 209 -6" stroke="url(#shangWire)" stroke-width="1.2"/>
+            <path class="silkRim" d="M151 -6 A188 188 0 0 0 -8 179 V488 H368 V179 A188 188 0 0 0 209 -6" stroke="url(#shangWire)" stroke-width="1.2"/>
             <g fill="url(#shangWire)">
               <path d="M180 -20 188 -12 180 -4 172 -12Z M162 -15 166 -11 162 -7 158 -11Z M198 -15 202 -11 198 -7 194 -11Z"/>
             </g>
             <path d="M180 -25 193 -12 180 1 167 -12Z" stroke="url(#shangWire)" stroke-width="1.2"/>
             <g class="silkGlints" opacity="0">
-              <use href="#shangDiamond" transform="translate(180 -12) scale(.7)"/>
-              <use href="#shangDiamond" transform="translate(17 104) scale(.7)"/>
-              <use href="#shangDiamond" transform="translate(343 104) scale(.7)"/>
-              <use href="#shangDiamond" transform="translate(0 407) scale(.7)"/>
-              <use href="#shangDiamond" transform="translate(360 407) scale(.7)"/>
+              ${'<use href="#shangDiamond"/>'.repeat(8)}
             </g>
         </svg>
         </div><figcaption>
@@ -235,6 +254,7 @@
      folds.forEach(other=>{if(other!==el)other.open=false});
      switchProduct(Number(el.dataset.look));
     }));
+    placeGlints(document.querySelector('.silkTrim'));
     return () => switchProduct(look);
   }
 
