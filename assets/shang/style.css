@@ -172,14 +172,6 @@ body.newsOpen{overflow:hidden}
   width:calc(100% - 2 * var(--frame-inset));height:calc(100% - 2 * var(--frame-inset));
   overflow:visible;pointer-events:none;
 }
-.silkFacet{stroke-width:.85;opacity:.64}
-@media(prefers-reduced-motion:no-preference){
-  .silkFacet{animation:shangLustre 3.6s ease-in-out infinite}
-}
-@keyframes shangLustre{
-  0%,100%{opacity:.38}
-  50%{opacity:1}
-}
 .silkLook figcaption{margin-top:44px}
 .shangNav:before{content:'';display:inline-block;width:21px;height:21px;margin-right:6px;background:url(plum-blossom.webp) 70% 11% / 340% auto no-repeat;vertical-align:middle;clip-path:circle(48%);transform:translateY(-2px)}
 #vacationAnnouncement .campaign{position:relative;isolation:isolate;overflow:hidden;background:radial-gradient(ellipse at top center,#8b3041,#61142c 75%)}
