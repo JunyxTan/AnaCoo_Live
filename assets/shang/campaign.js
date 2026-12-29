@@ -11,7 +11,7 @@
   function mount() {
     const sheet = document.createElement('link');
     sheet.rel = 'stylesheet';
-    sheet.href = 'assets/shang/style.css?v=loop16';
+    sheet.href = 'assets/shang/style.css?v=lace17';
     document.head.appendChild(sheet);
 
     document.querySelectorAll('.nav-links, #mobileMenu .wrap').forEach(nav => {
@@ -121,44 +121,39 @@
         <svg class="silkFiligree" aria-hidden="true" focusable="false" viewBox="0 0 360 480" preserveAspectRatio="none" fill="none">
             <defs>
               <linearGradient id="shangWire" x1="0" x2="0" y1="0" y2="1">
-                <stop stop-color="#b88136"/><stop offset=".14" stop-color="#dfb568"/>
-                <stop offset=".29" stop-color="#ad7128"/><stop offset=".47" stop-color="#edc376"/>
-                <stop offset=".65" stop-color="#b6792a"/><stop offset=".81" stop-color="#efc879"/>
+                <stop stop-color="#b88136"/><stop offset=".14" stop-color="#d4a653"/>
+                <stop offset=".29" stop-color="#ad7128"/><stop offset=".47" stop-color="#dfb15f"/>
+                <stop offset=".65" stop-color="#b6792a"/><stop offset=".81" stop-color="#e1b661"/>
                 <stop offset="1" stop-color="#b77d2c"/>
               </linearGradient>
-              <!-- A single fixed strand crosses the rim and winds back inside.
-                   Mirror from the crown to the tip of the centre bottom loop. -->
+              <!-- Reflect the stationary strand at the centre. The two halves
+                   share one bottom loop for a continuous 49-curl border. -->
               <path id="shangHalfWave" d="
-                M180 10
-                C197 10 206.73 18.41 225.29 10.96
-                C249.72 0.94 259.02 -18.31 234.87 -24.78
-                C210.72 -31.25 209.15 -9.93 225.29 10.96
-                C244.51 35.83 272.6 52.05 303.74 56.26
-                C329.91 59.79 347.58 47.77 329.91 30.09
-                C312.23 12.42 300.21 30.09 303.74 56.26
-                C308.29 89.89 322.18 113.95 349.04 134.71
-                C369.93 150.85 391.25 149.28 384.78 125.13
-                C378.31 100.98 359.06 110.28 349.04 134.71
-                C336.63 164.95 335.19 189 355 215
-                C371 236 392 240 392 215
-                C392 190 371 194 355 215
-                C336.71 239 336.71 276 355 300
-                C371 321 392 325 392 300
-                C392 275 371 279 355 300
-                C336.71 324 336.71 361 355 385
-                C371 406 392 410 392 385
-                C392 360 371 364 355 385
-                C334.43 412 351.55 429.36 347 463
-                C343.46 489.16 355.49 506.84 373.16 489.16
-                C390.84 471.49 373.16 459.46 347 463
-                C324.57 466.03 310 461.29 292 475
-                C271 491 267 512 292 512
-                C317 512 313 491 292 475
-                C271 459 257 459 236 475
-                C215 491 211 512 236 512
-                C261 512 257 491 236 475
-                C215 459 201 459 180 475
-                C159 491 155 512 180 512"/>
+                M180 9 C185.4 9 188.97 9.77 195.43 3.67 C204.18 -4.59 204.06 -14.64 197.08 -15.25
+                C190.11 -15.86 188.24 -5.99 195.43 3.67 C202.61 13.34 215.75 15.65 225.81 9.03 C235.87 2.41 237.49 -7.51 230.73 -9.32
+                C223.97 -11.13 220.41 -1.73 225.81 9.03 C231.21 19.8 243.75 24.36 254.8 19.58 C265.86 14.81 269.18 5.32 262.83 2.36
+                C256.49 -0.59 251.36 8.05 254.8 19.58 C258.25 31.12 269.81 37.79 281.52 35.01 C293.24 32.23 298.16 23.46 292.42 19.45
+                C286.69 15.43 280.13 23.05 281.52 35.01 C282.91 46.97 293.14 55.55 305.16 54.84 C317.18 54.13 323.54 46.36 318.59 41.41
+                C313.64 36.46 305.87 42.82 305.16 54.84 C304.45 66.86 313.03 77.09 324.99 78.48 C336.95 79.87 344.57 73.31 340.55 67.58
+                C336.54 61.84 327.77 66.76 324.99 78.48 C322.21 90.19 328.88 101.75 340.42 105.2 C351.95 108.64 360.59 103.51 357.64 97.17
+                C354.68 90.82 345.19 94.14 340.42 105.2 C335.64 116.25 340.2 128.79 350.97 134.19 C361.73 139.59 371.13 136.03 369.32 129.27
+                C367.51 122.51 357.59 124.13 350.97 134.19 C344.35 144.25 346.66 157.39 356.33 164.57 C365.99 171.76 375.86 169.89 375.25 162.92
+                C374.64 155.94 364.59 155.82 356.33 164.57 C348.06 173.33 348 187 357 195 C366 203 376 202 376 195
+                C376 188 366 187 357 195 C348 203 348 218 357 226 C366 234 376 233 376 226
+                C376 219 366 218 357 226 C348 234 348 249 357 257 C366 265 376 264 376 257
+                C376 250 366 249 357 257 C348 265 348 280 357 288 C366 296 376 295 376 288
+                C376 281 366 280 357 288 C348 296 348 311 357 319 C366 327 376 326 376 319
+                C376 312 366 311 357 319 C348 327 348 342 357 350 C366 358 376 357 376 350
+                C376 343 366 342 357 350 C348 358 348 373 357 381 C366 389 376 388 376 381
+                C376 374 366 373 357 381 C348 389 348 404 357 412 C366 420 376 419 376 412
+                C376 405 366 404 357 412 C348 420 348 435 357 443 C366 451 376 450 376 443
+                C376 436 366 435 357 443 C350.93 448.4 353.52 465.89 354 474 C354.71 486.02 362.49 492.38 367.44 487.44
+                C372.38 482.49 366.02 474.71 354 474 C345.89 473.52 340.4 470.93 335 477 C327 486 328 496 335 496
+                C342 496 343 486 335 477 C327 468 312 468 304 477 C296 486 297 496 304 496
+                C311 496 312 486 304 477 C296 468 281 468 273 477 C265 486 266 496 273 496
+                C280 496 281 486 273 477 C265 468 250 468 242 477 C234 486 235 496 242 496
+                C249 496 250 486 242 477 C234 468 219 468 211 477 C203 486 204 496 211 496
+                C218 496 219 486 211 477 C203 468 188 468 180 477 C172 486 173 496 180 496"/>
               <g id="shangWave">
                 <use href="#shangHalfWave"/>
                 <use href="#shangHalfWave" transform="translate(360 0) scale(-1 1)"/>
@@ -175,20 +170,20 @@
                 <path d="M-11 0 0 -1.2 11 0 0 1.2Z" fill="white"/>
               </g>
             </defs>
-            <use href="#shangWave" stroke="url(#shangWire)" stroke-width="1.8"/>
+            <use href="#shangWave" class="silkStrand" stroke="url(#shangWire)" stroke-width="1.35"/>
             <g class="silkGlints" opacity="0">
-              <use href="#shangWave" stroke="#fff" stroke-width=".95" opacity=".72"/>
-              <use href="#shangDiamond" transform="translate(225.29 10.96) scale(.72)"/>
-              <use href="#shangDiamond" transform="translate(349.04 134.71) scale(.72)"/>
-              <use href="#shangDiamond" transform="translate(355 215) scale(.72)"/>
-              <use href="#shangDiamond" transform="translate(355 385) scale(.72)"/>
-              <use href="#shangDiamond" transform="translate(292 475) scale(.72)"/>
-              <use href="#shangDiamond" transform="translate(134.71 10.96) scale(.72)"/>
-              <use href="#shangDiamond" transform="translate(10.96 134.71) scale(.72)"/>
-              <use href="#shangDiamond" transform="translate(5 215) scale(.72)"/>
-              <use href="#shangDiamond" transform="translate(5 385) scale(.72)"/>
-              <use href="#shangDiamond" transform="translate(68 475) scale(.72)"/>
-              <use href="#shangDiamond" transform="translate(180 475) scale(.72)"/>
+              <use href="#shangWave" stroke="#fff" stroke-width=".65" opacity=".72"/>
+              <use href="#shangDiamond" transform="translate(254.8 19.58) scale(.61)"/>
+              <use href="#shangDiamond" transform="translate(340.42 105.2) scale(.61)"/>
+              <use href="#shangDiamond" transform="translate(357 226) scale(.61)"/>
+              <use href="#shangDiamond" transform="translate(357 412) scale(.61)"/>
+              <use href="#shangDiamond" transform="translate(304 477) scale(.61)"/>
+              <use href="#shangDiamond" transform="translate(105.2 19.58) scale(.61)"/>
+              <use href="#shangDiamond" transform="translate(19.58 105.2) scale(.61)"/>
+              <use href="#shangDiamond" transform="translate(3 226) scale(.61)"/>
+              <use href="#shangDiamond" transform="translate(3 412) scale(.61)"/>
+              <use href="#shangDiamond" transform="translate(56 477) scale(.61)"/>
+              <use href="#shangDiamond" transform="translate(180 477) scale(.61)"/>
             </g>
         </svg>
         </div><figcaption>
