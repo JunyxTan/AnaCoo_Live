@@ -1,49 +1,41 @@
 (() => {
-  const section = document.getElementById('jb-stories');
-  const track = section.querySelector('.jb-track');
-  const controls = section.querySelector('.jb-actions div');
-  const [previous, pause, next] = controls.children;
+  const track = document.querySelector('#jb-stories .jb-track');
+  if (!track || track.children.length < 2) return;
+
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
-  let paused = reduced.matches;
   let visible = false;
+  let stopped = false;
   let timer;
 
-  function move(direction) {
-    const limit = track.scrollWidth - track.clientWidth;
+  function advance() {
     const stride = track.children[1].offsetLeft - track.children[0].offsetLeft;
-    let left = (Math.round(track.scrollLeft / stride) + direction) * stride;
-    if (left > limit + 1) left = 0;
-    if (left < 0) left = limit;
-    track.scrollTo({left, behavior: reduced.matches ? 'instant' : 'smooth'});
+    const next = (Math.round(track.scrollLeft / stride) + 1) * stride;
+    const limit = track.scrollWidth - track.clientWidth;
+    track.scrollTo({left: next > limit + 1 ? 0 : next, behavior: 'smooth'});
   }
 
   function schedule() {
     clearInterval(timer);
-    pause.setAttribute('aria-pressed', String(paused));
-    if (visible && !paused && !document.hidden && !track.matches(':hover, :focus-within')) {
-      timer = setInterval(() => move(1), 9500);
+    if (visible && !stopped && !reduced.matches && !document.hidden &&
+        !track.matches(':hover, :focus-within')) {
+      timer = setInterval(advance, 9500);
     }
   }
 
+  // Leave the reader in control after a swipe, keyboard focus or manual scroll.
   function stop() {
-    paused = true;
+    stopped = true;
     schedule();
   }
-  previous.onclick = () => { stop(); move(-1); };
-  next.onclick = () => { stop(); move(1); };
-  pause.onclick = () => { paused = !paused; schedule(); };
   for (const event of ['pointerdown', 'focusin', 'wheel']) {
     track.addEventListener(event, stop, {passive:true});
   }
   track.addEventListener('mouseenter', () => clearInterval(timer));
   track.addEventListener('mouseleave', schedule);
-  track.addEventListener('focusout', () => requestAnimationFrame(schedule));
   document.addEventListener('visibilitychange', schedule);
-  reduced.addEventListener('change', stop);
-  controls.hidden = false;
-  schedule();
+  reduced.addEventListener('change', schedule);
   new IntersectionObserver(([entry]) => {
-    visible = entry.isIntersecting;
+    visible = entry.intersectionRatio >= 0.4;
     schedule();
   }, {threshold:0.4}).observe(track);
 })();

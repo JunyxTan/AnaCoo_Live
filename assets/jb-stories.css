@@ -1,10 +1,11 @@
 #jb-stories {
-  --brass-jb:#885e20;
+  --jb-accent:var(--gold-deep);
+  color:var(--ink);
   background:var(--paper-3);
   scroll-margin-top:100px;
 }
 @media (prefers-color-scheme:dark) {
-  #jb-stories { --brass-jb:#e2bf80 }
+  #jb-stories { --jb-accent:var(--brass) }
 }
 #jb-title {font-size:clamp(32px,4vw,56px);line-height:1.13;margin:16px 0}
 #jb-source,.jb-track small {color:var(--ink-soft);font:14px/1.6 var(--sans)}
@@ -16,7 +17,7 @@
   overflow-x:auto;
   scroll-snap-type:x mandatory;
   scrollbar-width:thin;
-  scrollbar-color:var(--brass-jb) transparent;
+  scrollbar-color:var(--jb-accent) transparent;
   margin:28px 0 16px;
   padding-bottom:12px;
 }
@@ -26,20 +27,15 @@
   flex-direction:column;
   background:var(--paper-2);
   padding:clamp(22px,2.5vw,36px);
-  border:1px solid #c6a363aa;
+  border:1px solid var(--line);
   border-radius:4px;
 }
-.jb-stars {letter-spacing:.18em;color:var(--brass-jb);font-size:18px}
-.jb-track p {font:italic 22px/1.45 var(--serif);margin:20px 0 32px;text-wrap:pretty}
-.jb-track strong {margin-top:auto;border-top:1px solid #c6a36377;padding-top:16px}
+.jb-stars {letter-spacing:.18em;color:var(--jb-accent);font-size:18px}
+.jb-track blockquote {font:italic 22px/1.45 var(--serif);margin:20px 0 32px;text-wrap:pretty}
+.jb-track strong {margin-top:auto;border-top:1px solid var(--line);padding-top:16px}
 .jb-track small {font-size:12px;margin-top:4px}
-.jb-actions {display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px}
-.jb-actions a {color:var(--brass-jb);text-decoration:underline;text-underline-offset:5px}
-.jb-actions button {
-  background:transparent;color:var(--ink);border:1px solid var(--brass-jb);border-radius:24px;
-  padding:0 14px;min-height:44px;min-width:44px;cursor:pointer;font:14px var(--sans)
-}
-.jb-actions button:hover,.jb-actions button[aria-pressed=true] {background:var(--brass-jb);color:var(--paper)}
-#jb-stories :focus-visible {outline:2px solid var(--brass-jb);outline-offset:3px}
+.jb-actions {text-align:center}
+.jb-actions a {color:var(--jb-accent);text-decoration:underline;text-underline-offset:5px}
+#jb-stories :focus-visible {outline:2px solid var(--jb-accent);outline-offset:3px}
 @media(max-width:1000px){.jb-track{grid-auto-columns:calc((100% - 20px)/2)}}
 @media(max-width:680px){.jb-track{grid-auto-columns:100%}}
