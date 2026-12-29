@@ -62,3 +62,102 @@ test('Both campaign entry points open the collection', () => {
   assert.equal((campaign.match(/href="\/shang\/"/g) || []).length, 2);
   assert.ok(fs.existsSync(path.join(__dirname, '../shang/index.html')));
 });
+
+const {alternateView, bindPreview} = require('../assets/shang/collection.js');
+
+test('Only true front/back pairs turn and SH36 previews a close-up', () => {
+  for (const item of items) {
+    const view = alternateView(item);
+    if (item.id === 'sh36') assert.equal(view, 'detail');
+    else assert.equal(view, item.photos.length > 1 ? 'back' : null);
+  }
+  const js = fs.readFileSync(path.join(__dirname, '../assets/shang/collection.js'), 'utf8');
+  assert.doesNotMatch(js, /data-shot|class="gallery"/);
+});
+
+function previewFixture(card = false) {
+  const target = new EventTarget();
+  target.matches = () => true;
+  const other = Object.assign(new EventTarget(), {dataset:{alternate:'back.png'}, complete:false, naturalWidth:0});
+  let previewing = false;
+  const photo = {querySelector: () => other, classList:{toggle(name, on) {
+    assert.equal(name,'previewing');
+    previewing = on;
+  }}};
+  bindPreview(target, photo, card);
+  return {
+    other,
+    enter(type, pointerType = 'mouse') {
+      target.dispatchEvent(Object.assign(new Event(type), {pointerType}));
+    },
+    load() {
+      other.complete = true;
+      other.naturalWidth = 520;
+      other.dispatchEvent(new Event('load'));
+    },
+    showing: () => previewing
+  };
+}
+
+test('Card loads on demand and a late image cannot flip a card after exit', () => {
+  const p = previewFixture(true);
+  p.enter('pointerenter','touch');
+  assert.equal(p.other.src, undefined);
+  p.enter('pointerenter');
+  assert.equal(p.other.src, 'back.png');
+  assert.equal(p.showing(), false);
+  p.enter('pointerleave');
+  p.load();
+  assert.equal(p.showing(), false);
+  p.enter('pointerenter');
+  assert.equal(p.showing(), true);
+  p.enter('pointerleave');
+  assert.equal(p.showing(), false);
+});
+
+test('Product preview returns on mouse exit, touch release, cancellation or keyboard blur', () => {
+  const p = previewFixture();
+  p.load();
+  for (const [start, end, device] of [['pointerenter','pointerleave','mouse'],
+    ['pointerdown','pointerup','touch'], ['pointerdown','pointercancel','touch'], ['focus','blur']]) {
+    p.enter(start,device);
+    assert.equal(p.showing(),true);
+    p.enter(end,device);
+    assert.equal(p.showing(),false);
+  }
+});
+
+test('SHANG visit information omits booth wording in all languages', () => {
+  for (const file of ['campaign.js','collection.js']) {
+    const js = fs.readFileSync(path.join(__dirname,'../assets/shang',file),'utf8');
+    assert.doesNotMatch(js,/pop[- ]up booth|快闪专柜|gerai pop-up/i);
+    assert.match(js,/TANGS at VivoCity/);
+    assert.match(js,/29 Dec 2026 – 18 Feb 2027/);
+  }
+});
+
+test('Colour families group all pieces and combine with category, saved and stock filters', () => {
+  const {colours} = require('../assets/shang/collection.js');
+  const groups = Object.keys(colours);
+  const all = groups.flatMap(key => listedItems('all',new Set(),new Set(),key));
+  assert.deepEqual(all,items);
+  assert.equal(all.length,37);
+  for (const family of groups) {
+    assert.equal(colours[family].length,languages.length);
+    assert.ok(items.some(item => item.family === family));
+  }
+  const reds = listedItems('longSleeve',new Set(),stockList(['SH32']),'red');
+  assert.deepEqual(reds.map(item => item.id),['sh08','sh10','sh32']);
+  const saved = new Set(['sh15','sh04','sh36']);
+  assert.deepEqual(listedItems('saved',saved,new Set(),'purple').map(i=>i.id),['sh15']);
+});
+
+test('SHANG product names, feature and customer enquiries use the updated wording', () => {
+  const removed = /\bjackets?\b|\bjaket\b|外套|\bAI\b/i;
+  for (const file of ['campaign.js','collection.js']) {
+    assert.doesNotMatch(fs.readFileSync(path.join(__dirname,'../assets/shang',file),'utf8'),removed);
+  }
+  for (const item of items) for (const lang of languages) {
+    assert.doesNotMatch(decodeURIComponent(enquiry(item,lang,false,false)),removed);
+  }
+});

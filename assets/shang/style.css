@@ -37,7 +37,7 @@
 .silkWindow{overflow:hidden;background:#faf2e9;box-shadow:0 20px 40px -32px #673a22}
 .silkWindow img{position:absolute;top:50%;left:0;width:100%;height:auto;max-width:none;transform:translateY(-50%)}
 .silkWindow .others{width:300%;transform:translate(var(--offset),-50%)}
-/* The jacket sits 18px left and 2px high in its 627 × 836 panel. */
+/* The cape sits 18px left and 2px high in its 627 × 836 panel. */
 .silkArch[data-look="2"] .others {
   left: calc(100% * 18 / 627);
   top: calc(50% + 100% * 2 / 836);
@@ -86,7 +86,6 @@
 .mobile-menu.open{display:block!important}
 }
 .mobile-menu.open{max-height:calc(100dvh - var(--nav-h));overflow-y:auto}
-.visual-note{color:var(--copper);font-size:.8rem;display:block;margin-bottom:4px}
 #showNews{width:38px;height:40px;display:grid;place-content:center;color:var(--ink);background:none;border:0;cursor:pointer}
 .nav-right{gap:12px}
 body.newsOpen{overflow:hidden}
@@ -129,7 +128,6 @@ body.newsOpen{overflow:hidden}
 .campaign strong{margin-top:11px}.silkLook figcaption{line-height:1.25}
 }
 @media(max-width:370px){header .wrap{padding-inline:8px}.nav-right{gap:1px}.nav-right .lang button{padding-inline:6px}.menu-btn{width:37px}.newsButtons{gap:10px}}
-@media(prefers-color-scheme:dark){.visual-note{color:#e5d5c4}}
 .silkArch .dressPreview{display:none}
 .silkArch[data-look="0"] .dressPreview{display:block}
 .silkArch[data-look="0"] .others{display:none}
@@ -226,7 +224,7 @@ body.newsOpen{overflow:hidden}
       box-shadow: 0 20px 36px -22px #0d060a;
     }
     .silkArch[data-look="1"] .others { clip-path: url(#shangWaistcoat) }
-    .silkArch[data-look="2"] .others { clip-path: url(#shangJacket) }
+    .silkArch[data-look="2"] .others { clip-path: url(#shangCape) }
     .silkArch .dressPreview { clip-path: url(#shangCheongsam) }
   }
   #vacationAnnouncement {

@@ -146,14 +146,10 @@ footer {font-size:14px}
   .cta:hover {background:#ffeacc;color:#441325}
   select option {background:#21191a}
 }
-.gallery {display:flex;justify-content:center;gap:18px;color:#551329}
-.gallery button {padding:11px 4px;border-bottom:2px solid transparent}
-.gallery [aria-pressed=true] {border-color:currentColor;font-weight:600}
 .media .photo {max-height:77dvh}
 .photo img {padding:11% 9%;object-position:50% 68%;filter:drop-shadow(0 9px 7px #48211026)}
 #zoom .photo.zoom {cursor:zoom-out}
 @media(max-width:740px){
-  .gallery button {padding:8px}
   .media .photo {width:100%}
   .info {padding:17px 20px 10px}
   .info .story {margin:9px 0}
@@ -161,9 +157,7 @@ footer {font-size:14px}
   .enquiry label {margin-bottom:12px}
   h1 {font-size:clamp(38px,12vw,53px)}
 }
-@media(prefers-color-scheme:dark){
-  .gallery {color:#f6d8a6}
-}
+
 /* Alpha-aware garment lighting follows each cutout, including alternate views. */
 @media(prefers-color-scheme:dark){
   .photo img {
@@ -195,3 +189,63 @@ footer {font-size:14px}
 .photo img[data-view="19"],.photo img[data-view="33"],.photo img[data-view="40"] {rotate:-.6deg}
 .photo img[data-view="18"],.photo img[data-view="23"],.photo img[data-view="32"],.photo img[data-view="38"],.photo img[data-view="44"],.photo img[data-view="48"] {rotate:.65deg}
 .photo img[data-view="41"],.photo img[data-view="47"] {rotate:-1deg;translate:-.7% 0}
+
+/* Turn the cutouts around their shared vertical axis. Keep the hover area still. */
+.face {position:absolute;inset:0;pointer-events:none}
+.preview-back .face {
+  -webkit-backface-visibility:hidden;
+  backface-visibility:hidden;
+  transform:perspective(1100px) rotateY(0deg);
+  transition:transform .68s cubic-bezier(.36,.08,.22,1);
+}
+.preview-back .alternate {transform:perspective(1100px) rotateY(-180deg)}
+.preview-back.previewing .face:first-child {transform:perspective(1100px) rotateY(180deg)}
+.preview-back.previewing .alternate {transform:perspective(1100px) rotateY(0deg)}
+.preview-detail .face {transition:opacity .32s ease,transform .45s ease}
+.preview-detail .alternate {opacity:0;transform:scale(.94)}
+.preview-detail.previewing .face:first-child {opacity:0;transform:scale(1.06)}
+.preview-detail.previewing .alternate {opacity:1;transform:scale(1)}
+.previewCue {
+  display:inline-flex;align-items:center;align-self:center;gap:7px;
+  padding:10px 14px;min-height:44px;color:var(--wine);font-size:13px;
+  cursor:default;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;
+}
+.previewCue:focus-visible {outline:2px solid var(--gold);outline-offset:1px}
+.previewCue .holdText {display:none}
+@media(hover:none), (pointer:coarse) {
+  .previewCue .hoverText {display:none}
+  .previewCue .holdText {display:inline}
+}
+@media(prefers-color-scheme:dark) {
+  .media .previewing img {filter:drop-shadow(0 0 3px #ffffffe6) drop-shadow(0 0 12px #ffffff99)}
+}
+@media(prefers-reduced-motion:reduce) {
+  .paired .face {transition:none}
+}
+
+.filters {display:flex;justify-content:center;align-items:center;gap:30px;margin:22px auto 24px}
+.filters nav {margin:0}
+.colourPicker:not([hidden]) {display:inline-flex;align-items:center;gap:8px;padding-left:26px;position:relative}
+.colourPicker::before {content:"";position:absolute;background:var(--line);height:18px;width:1px;left:0}
+.colourPicker::after {
+  content:"";position:absolute;left:26px;width:14px;height:14px;border-radius:50%;pointer-events:none;
+  background:var(--swatch,conic-gradient(#b32c44,#e4a55d,#669588,#5564a1,#b32c44));
+  box-shadow:inset 0 0 0 1px #53341b26,0 0 0 1px #fff4;
+}
+.colourPicker[data-colour=red] {--swatch:#b62d40}
+.colourPicker[data-colour=pink] {--swatch:#db8c9a}
+.colourPicker[data-colour=gold] {--swatch:#d29b32}
+.colourPicker[data-colour=green] {--swatch:#237660}
+.colourPicker[data-colour=blue] {--swatch:#375781}
+.colourPicker[data-colour=purple] {--swatch:#89577f}
+.colourPicker[data-colour=neutral] {--swatch:#f5edde}
+.colourPicker[data-colour=black] {--swatch:#353236}
+#colour {cursor:pointer;field-sizing:content;max-width:100%;padding:11px 4px 11px 22px;color:var(--wine)}
+#colour:focus-visible {outline:2px solid var(--gold);outline-offset:2px}
+@media(max-width:740px) {
+  .filters {flex-direction:column;gap:3px;margin:12px auto}
+  .colourPicker:not([hidden]) {padding:0;font-size:13px}
+  .colourPicker::before {display:none}
+  .colourPicker::after {left:0}
+  #colour {min-height:42px}
+}

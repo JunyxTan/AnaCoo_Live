@@ -89,7 +89,7 @@ test("SHANG feature and notice share the booth dates, directions and translated 
     assert.ok(js.split(phrase).length >= 3, phrase);
   }
   assert.equal((js.match(/<details name="fabric"/g) || []).length, 3);
-  assert.ok(js.includes("AI illustration"));
+  assert.doesNotMatch(js, /AI illustration|Pratonton AI|AI (款式)?示意图/i);
 });
 
 test("All SHANG fabrics share the supplied Instagram Reel", () => {

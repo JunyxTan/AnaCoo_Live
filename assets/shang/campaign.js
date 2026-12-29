@@ -4,7 +4,7 @@
   'use strict';
 
   function isActive(day) {
-    // Announce on Dec 28, one day before the booth opens.
+    // Announce on Dec 28, one day before the event starts.
     return day >= '2026-12-28' && day <= '2027-02-18';
   }
 
@@ -13,7 +13,7 @@
     const glints = [...group.querySelectorAll('use')];
     // Reuse the garment silhouettes in their original image coordinates.
     const ctx = root.Path2D && document.createElement('canvas').getContext('2d');
-    const shapes = ctx && ['shangCheongsam', 'shangWaistcoat', 'shangJacket'].map(id =>
+    const shapes = ctx && ['shangCheongsam', 'shangWaistcoat', 'shangCape'].map(id =>
       new Path2D(document.querySelector('#' + id + ' path').getAttribute('d'))
     );
     function coversGarment(look, x, y, depth) {
@@ -60,7 +60,7 @@
   function mount() {
     const sheet = document.createElement('link');
     sheet.rel = 'stylesheet';
-    sheet.href = 'assets/shang/style.css?v=collection1';
+    sheet.href = 'assets/shang/style.css?v=collection2';
     document.head.appendChild(sheet);
 
     document.querySelectorAll('.nav-links, #mobileMenu .wrap').forEach(nav => {
@@ -140,7 +140,7 @@
                 Q790 719 730 700 C746 578 781 455 760 350
                 C805 326 792 244 780 183 L870 142 Q882 129 890 115 Z"/>
             </clipPath>
-            <clipPath id="shangJacket" clipPathUnits="objectBoundingBox">
+            <clipPath id="shangCape" clipPathUnits="objectBoundingBox">
               <path transform="scale(0.0005316321 0.0011961722)" d="
                 M1522 111 Q1557 113 1591 111 Q1599 110 1602 117 L1627 150
                 C1663 167 1698 172 1709 206 C1742 287 1785 400 1838 518
@@ -198,7 +198,6 @@
             </g>
         </svg>
         </div><figcaption>
-        <span class="visual-note" data-en="AI illustration" data-zh="AI 款式示意图" data-ms="Pratonton AI">AI illustration</span>
         <a href="https://www.instagram.com/reel/DEWbgCQvG3F/?lqvp=M2h5ZWJvbWRqZjdq" rel="noopener noreferrer" target="_blank"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="10"/>
         <path d="M10 8l6 4-6 4z" fill="currentColor" /></svg><span  data-en="Watch SHANG’s Reel" data-zh="观看裳 SHANG 短片" data-ms="Tonton Reel SHANG">Watch SHANG’s Reel</span></a></figcaption></figure>
         </div>
@@ -206,7 +205,7 @@
         <div class="silkEventInner">
         <div>
         <div class="eventTag" data-en="Lunar New Year 2027" data-zh="2027 农历新年" data-ms="Tahun Baharu Cina 2027">Lunar New Year 2027</div>
-        <h2  data-en="Visit 裳 SHANG’s pop-up booth" data-zh="欢迎莅临裳 SHANG 快闪专柜" data-ms="Kunjungi gerai pop-up 裳 SHANG">Visit 裳 SHANG’s pop-up booth</h2>
+        <h2  data-en="Visit 裳 SHANG" data-zh="欢迎莅临裳 SHANG" data-ms="Kunjungi 裳 SHANG">Visit 裳 SHANG</h2>
         </div>
         <div class="eventWhen"><strong  data-en="TANGS at VivoCity" data-zh="怡丰城 TANGS" data-ms="TANGS di VivoCity">TANGS at VivoCity</strong><span  data-en="29 Dec 2026 – 18 Feb 2027" data-zh="2026年12月29日至2027年2月18日" data-ms="29 Dis 2026 – 18 Feb 2027">29 Dec 2026 – 18 Feb 2027</span>
         </div>
@@ -241,7 +240,7 @@
         <span class="joinType">×</span>
         <span class="sealType" lang="zh">裳</span>
         <span class="shangType">SHANG</span></h2>
-        <p id="popCopy" data-en="Discover Xiangyun silk, mulberry silk and Song brocade at 裳 SHANG’s pop-up booth." data-zh="诚邀您到裳 SHANG 快闪专柜，近赏香云纱、桑蚕丝与宋锦的独特韵味。" data-ms="Kenali sutera Xiangyun, sutera mulberi dan brokat Song di gerai pop-up 裳 SHANG.">Discover Xiangyun silk, mulberry silk and Song brocade at 裳 SHANG’s pop-up booth.</p><strong  data-en="TANGS at VivoCity" data-zh="怡丰城 TANGS" data-ms="TANGS di VivoCity">TANGS at VivoCity</strong>
+        <p id="popCopy" data-en="Discover Xiangyun silk, mulberry silk and Song brocade with 裳 SHANG." data-zh="与裳 SHANG 一同欣赏香云纱、桑蚕丝与宋锦的独特韵味。" data-ms="Kenali sutera Xiangyun, sutera mulberi dan brokat Song bersama 裳 SHANG.">Discover Xiangyun silk, mulberry silk and Song brocade with 裳 SHANG.</p><strong  data-en="TANGS at VivoCity" data-zh="怡丰城 TANGS" data-ms="TANGS di VivoCity">TANGS at VivoCity</strong>
         <div class="eventDays" data-en="29 Dec 2026 – 18 Feb 2027" data-zh="2026年12月29日至2027年2月18日" data-ms="29 Dis 2026 – 18 Feb 2027">29 Dec 2026 – 18 Feb 2027</div>
         <div class="newsButtons">
         <a id="openCollection" href="/shang/" data-en="Browse the collection" data-zh="浏览系列" data-ms="Lihat koleksi">Browse the collection</a>
@@ -265,7 +264,7 @@
     const descriptions = [
       { en:'Lilac floral silk cheongsam', zh:'淡紫花卉真丝旗袍', ms:'Cheongsam sutera ungu muda' },
       { en:'Burgundy embroidered Xiangyun silk waistcoat', zh:'酒红色刺绣香云纱马甲', ms:'Ves sutera Xiangyun bersulam merah hati' },
-      { en:'Jade green Song brocade cape jacket', zh:'翡翠绿宋锦披肩外套', ms:'Jaket brokat Song hijau jed' }
+      { en:'Jade green Song brocade cape', zh:'翡翠绿宋锦披肩', ms:'Cape brokat Song hijau jed' }
     ];
     let look = Number(folds.find(el => el.open).dataset.look);
     const scatter = placeGlints(document.querySelector('.silkTrim'), () => look);
@@ -278,8 +277,6 @@
       arch.dataset.look=String(n);
       img.alt = descriptions[n][lang] || descriptions[n].en;
       arch.style.setProperty('--offset',[0,-33.333333333,-66.666666666][n]+'%');
-      const note = document.querySelector('.visual-note');
-      note.textContent = n===0 ? ({zh:'真丝旗袍 · AI 示意图',ms:'Cheongsam sutera · Pratonton AI',en:'Silk cheongsam · AI illustration'})[lang] : note.dataset[lang];
     }
     folds.forEach(el=>el.addEventListener('toggle',()=>{
      if(!el.open)return;
