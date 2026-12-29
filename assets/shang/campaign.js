@@ -60,7 +60,7 @@
   function mount() {
     const sheet = document.createElement('link');
     sheet.rel = 'stylesheet';
-    sheet.href = 'assets/shang/style.css?v=glow20';
+    sheet.href = 'assets/shang/style.css?v=collection1';
     document.head.appendChild(sheet);
 
     document.querySelectorAll('.nav-links, #mobileMenu .wrap').forEach(nav => {
@@ -126,6 +126,7 @@
         <p  data-en="Suzhou weavers interlace coloured threads to create intricate motifs in a process of more than 20 steps." data-zh="苏州宋锦从缫丝、染色到织成，历经二十多道工序。彩色经纬丝线交织，织出层次细腻的纹样。" data-ms="Penenun Suzhou menyilangkan benang berwarna untuk membentuk motif halus melalui lebih 20 langkah pembuatan.">Suzhou weavers interlace coloured threads to create intricate motifs in a process of more than 20 steps.</p>
         </details>
         </div>
+        <a class="collectionLink" href="/shang/" data-en="Browse the collection" data-zh="浏览系列" data-ms="Lihat koleksi">Browse the collection</a>
         </div>
         <figure class="silkLook">
         <!-- Each clip uses the source image's coordinate system, including both panels of the product sheet. -->
@@ -243,6 +244,7 @@
         <p id="popCopy" data-en="Discover Xiangyun silk, mulberry silk and Song brocade at 裳 SHANG’s pop-up booth." data-zh="诚邀您到裳 SHANG 快闪专柜，近赏香云纱、桑蚕丝与宋锦的独特韵味。" data-ms="Kenali sutera Xiangyun, sutera mulberi dan brokat Song di gerai pop-up 裳 SHANG.">Discover Xiangyun silk, mulberry silk and Song brocade at 裳 SHANG’s pop-up booth.</p><strong  data-en="TANGS at VivoCity" data-zh="怡丰城 TANGS" data-ms="TANGS di VivoCity">TANGS at VivoCity</strong>
         <div class="eventDays" data-en="29 Dec 2026 – 18 Feb 2027" data-zh="2026年12月29日至2027年2月18日" data-ms="29 Dis 2026 – 18 Feb 2027">29 Dec 2026 – 18 Feb 2027</div>
         <div class="newsButtons">
+        <a id="openCollection" href="/shang/" data-en="Browse the collection" data-zh="浏览系列" data-ms="Lihat koleksi">Browse the collection</a>
         <button type="button" id="discover" data-en="Explore the silks" data-zh="探索面料" data-ms="Terokai sutera">Explore the silks</button>
         <a target="_blank" rel="noopener noreferrer" href="https://www.google.com/maps/search/?api=1&amp;query=TANGS%20VivoCity%20Singapore" data-en="Get directions" data-zh="查看路线" data-ms="Lihat arah">Get directions</a>
         </div>

@@ -243,3 +243,25 @@ body.newsOpen{overflow:hidden}
   #vacationAnnouncement #vacationBook { color: var(--gold) }
   #vacationAnnouncement .campaign { background: radial-gradient(ellipse at top, #77283b, #461324 80%) }
 }
+
+.silkText .collectionLink, .newsButtons #openCollection {
+  display:inline-flex; align-items:center; justify-content:center; gap:14px;
+  padding:13px 21px; text-decoration:none; font:600 .94rem/1.4 var(--sans);
+  background:var(--wine); color:#fff6e5;
+}
+.silkText .collectionLink { margin-top:22px }
+.silkText .collectionLink::after { content:'→'; font-size:1.25em; line-height:1 }
+.silkText .collectionLink:hover { background:#481021 }
+.newsButtons { flex-wrap:wrap; column-gap:20px; row-gap:4px }
+.newsButtons #openCollection { background:#fff4df; color:var(--wine) }
+.newsButtons button { background:none; color:inherit; padding-inline:0; text-decoration:underline; text-underline-offset:4px }
+.newsButtons #openCollection:hover { background:#ffdfa2 }
+@media(max-width:740px){
+  .silkText .collectionLink { grid-column:1/-1; grid-row:5 }
+  .newsButtons #openCollection { flex-basis:100%; padding:10px 12px }
+  .newsButtons { column-gap:16px }
+}
+@media(prefers-color-scheme:dark){
+  .silkText .collectionLink { background:#f6d8a6; color:#441325 }
+  .silkText .collectionLink:hover { background:#ffeacc }
+}

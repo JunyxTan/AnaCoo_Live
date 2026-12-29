@@ -1582,7 +1582,7 @@ header,.float-nav{will-change:transform}
 </footer>
 
 <script src="assets/vacation-rules.js"></script>
-<script src="assets/shang/campaign.js?v=glow22"></script>
+<script src="assets/shang/campaign.js?v=collection1"></script>
 <script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script>
 (function(){
   // Always start new visits at the hero instead of restoring a previous
@@ -1693,6 +1693,7 @@ header,.float-nav{will-change:transform}
     else if(!e.shiftKey && document.activeElement === last){ e.preventDefault(); first.focus(); }
   });
   if (campaignActive) {
+    document.getElementById('openCollection')?.addEventListener('click', dismissVacation);
     document.getElementById('showNews').addEventListener('click',function(){ showVacation(true); });
     document.getElementById('discover').addEventListener('click',function(){
       dismissVacation();
