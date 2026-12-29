@@ -259,3 +259,8 @@ footer {font-size:14px}
   .filters nav {display:grid;grid-template-columns:repeat(3,1fr);width:100%;gap:0 4px;justify-items:center}
   .filters nav button {min-height:40px;padding:5px 1px;font-size:clamp(11px,3.15vw,13px)}
 }
+
+/* Keep colours aligned when neighbouring garment names wrap on phones. */
+@media(max-width:740px) {
+  .card .title {display:block;min-height:2.24em;text-wrap:balance}
+}
