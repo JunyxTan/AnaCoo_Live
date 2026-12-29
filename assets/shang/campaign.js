@@ -8,112 +8,82 @@
     return day >= '2026-12-28' && day <= '2027-02-18';
   }
 
-  // Draw in one 360 × 480 coordinate space at double resolution on every screen.
-  function starfield(canvas) {
-    const ctx = canvas.getContext('2d');
-    if (!ctx || !root.Path2D || !Path2D.prototype.addPath || !root.DOMMatrix) return () => {};
-    const motion = matchMedia('(prefers-reduced-motion: reduce)');
-    const scheme = matchMedia('(prefers-color-scheme: dark)');
-    const stars = [];
-    const random = Math.random;
-    // Scatter the most lights near the rim and thin them out towards the silk.
-    while (stars.length < 3400) {
-      const x = random() * 360, y = random() * 480;
-      const edge = Math.min(480-y, 180-Math.hypot(x-180, Math.min(0,y-180)));
-      if (edge < 4 || random() > .065 + .94 * Math.exp(-edge/21)) continue;
-      const flare = random() < .043;
-      stars.push({x, y, flare, size: flare ? 6 + random()*14 : .6 + random()**2 * 1.8,
-        speed: 2.5 + random()*5, phase: random()*Math.PI*2});
-    }
-
-    // Stamp a soft four-point reflection only when a bright star peaks.
-    const sprite = document.createElement('canvas');
-    sprite.width = sprite.height = 64;
-    const pen = sprite.getContext('2d');
-    if (!pen) return () => {};
-    const halo = pen.createRadialGradient(32,32,0,32,32,32);
-    halo.addColorStop(0, '#fffbce');
-    halo.addColorStop(.22, '#ffc34dac');
-    halo.addColorStop(1, '#ffb32c00');
-    pen.fillStyle = halo;
-    pen.fillRect(0,0,64,64);
-    pen.fillStyle = '#fffde9';
-    const rays = new Path2D('M32 0 Q34 30 62 32 Q34 34 32 64 Q30 34 2 32 Q30 30 32 0');
-    pen.strokeStyle = '#d8880be0';
-    pen.lineWidth = 5;
-    pen.lineJoin = 'round';
-    pen.stroke(rays);
-    pen.fill(rays);
-
-    let visible = [], onscreen = true, frame, last = -Infinity;
-    function paint(time) {
-      const dark = scheme.matches;
-      ctx.clearRect(0,0,720,960);
-      ctx.fillStyle = dark ? '#ffdd90' : '#d68c16';
-      for (const s of visible) {
-        const wave = .5 + .5 * Math.sin(time*s.speed+s.phase);
-        const glow = wave**4;
-        if (s.flare) {
-          if (glow < .035) continue;
-          const r = s.size*(.38 + .62*glow);
-          ctx.globalAlpha = glow;
-          ctx.drawImage(sprite, 2*s.x-r, 2*s.y-r, r*2, r*2);
-        } else {
-          const d = s.size*(1.35 + glow);
-          ctx.globalAlpha = .07 + .9*glow;
-          ctx.fillRect(2*s.x-d/2, 2*s.y-d/2, d, d);
-        }
+  function animateBorder(svg) {
+    // Trace the outside of the 360 × 480 arch with a 16-unit gap.
+    // Uniform distances keep the wave continuous around both lower corners.
+    const arch = Math.PI * 196, corner = Math.PI * 8;
+    const perimeter = arch + 600 + 2 * corner + 360;
+    const waves = 32, count = waves * 12;
+    const samples = Array.from({ length:count }, (_, i) => {
+      let s = i * perimeter / count;
+      function arc(x, y, radius, angle) {
+        const nx = Math.cos(angle), ny = Math.sin(angle);
+        return [x + radius*nx, y + radius*ny, nx, ny];
       }
+      if (s < arch) return arc(180,180,196,Math.PI + s/196);
+      s -= arch;
+      if (s < 300) return [376,180+s,1,0];
+      s -= 300;
+      if (s < corner) return arc(360,480,16,s/16);
+      s -= corner;
+      if (s < 360) return [360-s,496,0,1];
+      s -= 360;
+      if (s < corner) return arc(0,480,16,Math.PI/2 + s/16);
+      return [-16,480-(s-corner),-1,0];
+    });
+    const line = svg.querySelector('path');
+    const round = n => Math.round(n * 10) / 10;
+    function draw(phase) {
+      let d = '';
+      let prevX, prevY;
+      for (let i = 0; i <= count; i++) {
+        const [x,y,nx,ny] = samples[i % count];
+        const offset = 5.6 * Math.sin(i * waves * 2 * Math.PI / count - phase);
+        const px = x + nx*offset, py = y + ny*offset;
+        if (i === 0) {
+          const [lx,ly,dx,dy] = samples[count-1];
+          const last = 5.6 * Math.sin(-2 * Math.PI * waves / count - phase);
+          prevX = lx + dx*last;
+          prevY = ly + dy*last;
+          d = 'M'+round((prevX+px)/2)+' '+round((prevY+py)/2)+'Q';
+        } else {
+          d += round(prevX)+' '+round(prevY)+' '+round((prevX+px)/2)+' '+round((prevY+py)/2)+' ';
+        }
+        prevX = px;
+        prevY = py;
+      }
+      line.setAttribute('d', d+'Z');
     }
-    function tick(now) {
-      if (now-last >= 1000/30 - 1) {
-        paint(now/1000);
-        last = now;
+    const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+    let frame, last = 0, visible = true;
+    function tick(time) {
+      if (time - last >= 32) {
+        draw(time * 2 * Math.PI / 4800);
+        last = time;
       }
       frame = requestAnimationFrame(tick);
     }
     function refresh() {
       cancelAnimationFrame(frame);
-      if (!onscreen || document.hidden) return;
-      if (motion.matches) paint(0);
-      else {
-        last = -Infinity;
-        frame = requestAnimationFrame(tick);
-      }
+      if (visible && !document.hidden && !reduced.matches) frame = requestAnimationFrame(tick);
     }
+    draw(0);
     if (root.IntersectionObserver) {
       new IntersectionObserver(([entry]) => {
-        onscreen = entry.isIntersecting;
+        visible = entry.isIntersecting;
         refresh();
-      }).observe(canvas);
+      }).observe(svg);
     }
     document.addEventListener('visibilitychange', refresh);
-    for (const query of [motion, scheme]) {
-      if (query.addEventListener) query.addEventListener('change', refresh);
-      else query.addListener(refresh);
-    }
-
-    // Reuse the product cutouts, including the jacket's adjustment on its sheet.
-    // Test stars only on a change of garment, never during an animation frame.
-    return function select(n) {
-      const id = ['shangCheongsam','shangWaistcoat','shangJacket'][n];
-      const cutout = new Path2D(document.querySelector('#'+id+' path').getAttribute('d'));
-      const scale = 360 / (n === 0 ? 1086 : 627);
-      const mask = new Path2D();
-      mask.addPath(cutout, new DOMMatrix([scale,0,0,scale,
-        -360*n + (n === 2 ? 18*scale : 0), n === 2 ? 2*scale : 0]));
-      visible = stars.filter(s => {
-        ctx.lineWidth = s.flare ? 26 : 12;
-        return !ctx.isPointInPath(mask,s.x,s.y) && !ctx.isPointInStroke(mask,s.x,s.y);
-      });
-      refresh();
-    };
+    if (reduced.addEventListener) reduced.addEventListener('change', refresh);
+    else reduced.addListener(refresh);
+    refresh();
   }
 
   function mount() {
     const sheet = document.createElement('link');
     sheet.rel = 'stylesheet';
-    sheet.href = 'assets/shang/style.css?v=stars10';
+    sheet.href = 'assets/shang/style.css?v=curl11';
     document.head.appendChild(sheet);
 
     document.querySelectorAll('.nav-links, #mobileMenu .wrap').forEach(nav => {
@@ -219,8 +189,20 @@
         <div class="silkWindow">
           <img class="dressPreview" src="assets/shang/cheongsam.webp" width="1086" height="1448" alt="Lilac floral silk cheongsam">
           <img class="others" src="assets/shang/shang-products.webp" width="1881" height="836" fetchpriority="high" alt="Burgundy embroidered Xiangyun silk waistcoat">
-          <canvas class="silkGlitter" width="720" height="960" aria-hidden="true"></canvas>
         </div>
+          <svg class="silkFiligree" aria-hidden="true" focusable="false" viewBox="0 0 360 480" preserveAspectRatio="none" fill="none">
+            <defs>
+              <linearGradient id="shangWire" x1="0" x2="0" y1="0" y2="1">
+                <stop stop-color="#b88136"/><stop offset=".14" stop-color="#dfb568"/>
+                <stop offset=".29" stop-color="#ad7128"/><stop offset=".47" stop-color="#edc376"/>
+                <stop offset=".65" stop-color="#b6792a"/><stop offset=".81" stop-color="#efc879"/>
+                <stop offset="1" stop-color="#b77d2c"/>
+              </linearGradient>
+              <path id="shangWave"/>
+            </defs>
+            <use href="#shangWave" stroke="url(#shangWire)" stroke-width="2.7"/>
+            <use href="#shangWave" stroke="#fff8d6" class="silkFacet"/>
+          </svg>
         </div><figcaption>
         <span class="visual-note" data-en="AI illustration" data-zh="AI 款式示意图" data-ms="Pratonton AI">AI illustration</span>
         <a href="https://www.instagram.com/reel/DEWbgCQvG3F/?lqvp=M2h5ZWJvbWRqZjdq" rel="noopener noreferrer" target="_blank"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="10"/>
@@ -291,10 +273,7 @@
       { en:'Jade green Song brocade cape jacket', zh:'翡翠绿宋锦披肩外套', ms:'Jaket brokat Song hijau jed' }
     ];
     let look = Number(folds.find(el => el.open).dataset.look);
-    const showStars = starfield(document.querySelector('.silkGlitter'));
-    showStars(look);
     function switchProduct(n){
-      if (n !== look) showStars(n);
       look=n;
       const arch=document.querySelector('.silkArch'),img=arch.querySelector(n===0?'.dressPreview':'.others'),lang=document.documentElement.lang;
       arch.dataset.look=String(n);
@@ -308,6 +287,7 @@
      folds.forEach(other=>{if(other!==el)other.open=false});
      switchProduct(Number(el.dataset.look));
     }));
+    animateBorder(document.querySelector('.silkFiligree'));
     return () => switchProduct(look);
   }
 
