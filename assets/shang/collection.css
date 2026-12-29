@@ -32,10 +32,10 @@ nav [aria-pressed=true]{border-color:var(--wine);color:var(--wine)}
 article{position:relative}
 .card{display:block;text-align:left;width:100%}
 .photo{display:block;position:relative;aspect-ratio:3/4;width:100%}
-.photo img{height:100%;position:absolute;top:0;left:0;transition:transform .45s,filter .32s ease;width:100%;object-fit:contain}
-.card:hover img{transform:scale(1.035)}
+.photo img{transform:var(--align,none);height:100%;position:absolute;top:0;left:0;transition:transform .45s,filter .32s ease;width:100%;object-fit:contain}
+.card:hover img{transform:scale(1.035) var(--align,skewX(0deg))}
 .photo.zoom{overflow:hidden}
-.photo.zoom img{transform:scale(2.25)}
+.photo.zoom img{transform:scale(2.25) var(--align,skewX(0deg))}
 .heart,.close,.zoomicon{position:absolute;top:12px;right:12px;width:40px;height:40px;background:#fffdf9db;border-radius:50%;color:var(--wine);display:grid;place-items:center}
 .heart{background:transparent}
 .heart[aria-pressed=true] svg{fill:currentColor}
@@ -186,10 +186,12 @@ footer {font-size:14px}
 /* Optical centre and placket angle for each view. Independent of zoom/hover. */
 .photo img[data-view="01"] {rotate:-2deg}
 .photo img[data-view="03"] {translate:1% 0}
+/* Correct the centre seam without tilting horizontal trim. */
+.photo img[data-view="04"] {translate:-.6% 0;--align:skew(-.16deg,-.18deg)}
+.photo img[data-view="39"] {translate:.65% 0;--align:skewX(-.83deg)}
 .photo img[data-view="06"] {translate:2.5% 0;rotate:-1deg}
 .photo img[data-view="07"] {translate:1.4% 0;rotate:1.3deg}
 .photo img[data-view="12"] {rotate:-.6deg}
-.photo img[data-view="13"] {translate:2.3% 0;rotate:2.5deg}
 .photo img[data-view="15"],.photo img[data-view="19"],.photo img[data-view="33"],.photo img[data-view="40"] {rotate:-.6deg}
-.photo img[data-view="18"],.photo img[data-view="23"],.photo img[data-view="32"],.photo img[data-view="38"],.photo img[data-view="39"],.photo img[data-view="44"],.photo img[data-view="48"] {rotate:.65deg}
+.photo img[data-view="18"],.photo img[data-view="23"],.photo img[data-view="32"],.photo img[data-view="38"],.photo img[data-view="44"],.photo img[data-view="48"] {rotate:.65deg}
 .photo img[data-view="41"],.photo img[data-view="47"] {rotate:-1deg;translate:-.7% 0}

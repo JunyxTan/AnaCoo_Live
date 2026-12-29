@@ -6,7 +6,7 @@
   const categories = {
     vest: ['Vests', '马甲', 'Ves'],
     top: ['Tops', '上衣', 'Baju'],
-    jacket: ['Jackets', '外套', 'Jaket']
+    jacket: ['Long Sleeve', '长袖', 'Lengan Panjang']
   };
   const items = [
     {"id": "sh15", "category": "vest", "photos": ["15", "16"], "name": ["Floral Scallop Vest", "花卉波边马甲", "Ves Bunga Beralun"], "colour": ["Lavender", "薰衣草紫", "Ungu lembut"]},
@@ -99,7 +99,7 @@
   const all = () => tr('All pieces','全部款式','Semua');
   const savedLabel = () => tr('Saved','已收藏','Disimpan');
   const ref = item => tr(...categories[item.category]) + ' · ' + item.id.toUpperCase();
-  const src = (id, small = false) => '/assets/shang/looks/' + id + (small ? '-small' : '') + '.png';
+  const src = (id, small = false) => '/assets/shang/looks/' + id + (small ? '-small' : '') + '.png' + (['02','13','16'].includes(id) ? '?v=2' : '');
   const soldLabel = () => tr('Sold out','已售罄','Habis dijual');
   const reference = () => tr('Images are for reference only.','图片仅供参考。','Gambar untuk rujukan sahaja.');
   const limited = () => tr('Limited sizes and colours available.','尺码和颜色有限。','Pilihan saiz dan warna terhad.');
