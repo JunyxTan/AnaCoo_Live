@@ -8,74 +8,10 @@
     return day >= '2026-12-28' && day <= '2027-02-18';
   }
 
-  // Fit one unbroken strand to the frame. Each point has its own tangent,
-  // including on the rounded lower corners of the 360 by 480 viewBox.
-  function fitCurls(svg) {
-    const arch = Math.PI * 177, corner = Math.PI * 6;
-    const length = arch + 285 * 2 + corner * 2 + 330;
-    function along(s) {
-      if (s < arch) {
-        const a = Math.PI + s / 177;
-        return [180 + 177*Math.cos(a), 180 + 177*Math.sin(a), a];
-      }
-      s -= arch;
-      if (s < 285) return [357, 180+s, 0];
-      s -= 285;
-      if (s < corner) return [345+12*Math.cos(s/12), 465+12*Math.sin(s/12), s/12];
-      s -= corner;
-      if (s < 330) return [345-s, 477, Math.PI/2];
-      s -= 330;
-      if (s < corner) return [15-12*Math.sin(s/12), 465+12*Math.cos(s/12), Math.PI/2+s/12];
-      return [3, 465-(s-corner), Math.PI];
-    }
-    const strand = svg.querySelector('#shangWave');
-    const glints = svg.querySelectorAll('use[href="#shangDiamond"]');
-    let previous = 0;
-    function fit(width) {
-      if (!width) return;
-      const count = Math.round((length * width/360) / (6 + .024*width));
-      if (previous === count) return;
-      previous = count;
-      const pitch = length / count;
-      const nodes = Array.from({length:count}, (_,i) => {
-        // Small periodic variations in height, lean and spacing keep the
-        // same hand-drawn rhythm across the join and on repeat visits.
-        const t = i * 2*Math.PI / count;
-        const s = (i + .5 + .09*Math.sin(8*t) + .05*Math.sin(15*t)) * pitch;
-        const [x,y,a] = along(s);
-        const nx = Math.cos(a), ny = Math.sin(a);
-        const h = (.84 + .16*Math.sin(12*t) + .12*Math.cos(27*t)) * Math.min(21,pitch);
-        const lean = .28*Math.sin(5*t+.3) + .16*Math.cos(9*t);
-        const w = pitch * (.32 + .032*Math.sin(11*t));
-        const point = (u,v) => {
-          const side = u + v*lean;
-          return (x - side*ny + v*nx).toFixed(2)+' '+(y + side*nx + v*ny).toFixed(2);
-        };
-        return {point,h,w};
-      });
-      let d = 'M'+nodes[0].point(0,0);
-      nodes.forEach(({point,h,w}, i) => {
-        const next = nodes[(i+1)%count];
-        d += 'C'+point(w,h*.48)+' '+point(w,h)+' '+point(0,h);
-        d += 'C'+point(-w,h)+' '+point(-w,h*.48)+' '+point(0,0);
-        d += 'C'+point(w,-h*.48)+' '+next.point(-next.w,-next.h*.48)+' '+next.point(0,0);
-      });
-      strand.setAttribute('d', d+'Z');
-      glints.forEach((glint,i) => {
-        const node = nodes[Math.floor((i+.5)*count/glints.length)];
-        glint.setAttribute('transform', 'translate('+node.point(0,0)+') scale(.57)');
-      });
-    }
-    fit(svg.getBoundingClientRect().width);
-    if (root.ResizeObserver) {
-      new ResizeObserver(([entry]) => fit(entry.contentRect.width)).observe(svg);
-    }
-  }
-
   function mount() {
     const sheet = document.createElement('link');
     sheet.rel = 'stylesheet';
-    sheet.href = 'assets/shang/style.css?v=flow18';
+    sheet.href = 'assets/shang/style.css?v=arch19';
     document.head.appendChild(sheet);
 
     document.querySelectorAll('.nav-links, #mobileMenu .wrap').forEach(nav => {
@@ -182,7 +118,7 @@
           <img class="dressPreview" src="assets/shang/cheongsam.webp" width="1086" height="1448" alt="Lilac floral silk cheongsam">
           <img class="others" src="assets/shang/shang-products.webp" width="1881" height="836" fetchpriority="high" alt="Burgundy embroidered Xiangyun silk waistcoat">
         </div>
-        <svg class="silkFiligree" aria-hidden="true" focusable="false" viewBox="0 0 360 480" preserveAspectRatio="none" fill="none">
+        <svg class="silkTrim" aria-hidden="true" focusable="false" viewBox="0 0 360 480" preserveAspectRatio="none" fill="none">
             <defs>
               <linearGradient id="shangWire" x1="0" x2="0" y1="0" y2="1">
                 <stop stop-color="#b88136"/><stop offset=".14" stop-color="#d4a653"/>
@@ -190,7 +126,6 @@
                 <stop offset=".65" stop-color="#b6792a"/><stop offset=".81" stop-color="#e1b661"/>
                 <stop offset="1" stop-color="#b77d2c"/>
               </linearGradient>
-              <path id="shangWave"/>
               <radialGradient id="shangHalo">
                 <stop stop-color="#fff"/><stop offset=".36" stop-color="#f5fcff" stop-opacity=".78"/>
                 <stop offset=".72" stop-color="#c9e8ff" stop-opacity=".32"/>
@@ -203,10 +138,17 @@
                 <path d="M-11 0 0 -1.2 11 0 0 1.2Z" fill="white"/>
               </g>
             </defs>
-            <use href="#shangWave" class="silkStrand" stroke="url(#shangWire)" stroke-width="1.2"/>
+            <path d="M151 -6 A188 188 0 0 0 -8 179 V488 H368 V179 A188 188 0 0 0 209 -6" stroke="url(#shangWire)" stroke-width="1.2"/>
+            <g fill="url(#shangWire)">
+              <path d="M180 -20 188 -12 180 -4 172 -12Z M162 -15 166 -11 162 -7 158 -11Z M198 -15 202 -11 198 -7 194 -11Z"/>
+            </g>
+            <path d="M180 -25 193 -12 180 1 167 -12Z" stroke="url(#shangWire)" stroke-width="1.2"/>
             <g class="silkGlints" opacity="0">
-              <use href="#shangWave" stroke="#fff" stroke-width=".55" opacity=".72"/>
-              ${'<use href="#shangDiamond"/>'.repeat(11)}
+              <use href="#shangDiamond" transform="translate(180 -12) scale(.7)"/>
+              <use href="#shangDiamond" transform="translate(17 104) scale(.7)"/>
+              <use href="#shangDiamond" transform="translate(343 104) scale(.7)"/>
+              <use href="#shangDiamond" transform="translate(0 407) scale(.7)"/>
+              <use href="#shangDiamond" transform="translate(360 407) scale(.7)"/>
             </g>
         </svg>
         </div><figcaption>
@@ -293,7 +235,6 @@
      folds.forEach(other=>{if(other!==el)other.open=false});
      switchProduct(Number(el.dataset.look));
     }));
-    fitCurls(document.querySelector('.silkFiligree'));
     return () => switchProduct(look);
   }
 
