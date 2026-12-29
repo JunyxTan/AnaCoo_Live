@@ -152,7 +152,7 @@ body.newsOpen{overflow:hidden}
 .ribbon i:after{left:7px;top:-5px}.ribbon i:before{right:7px;bottom:-5px}
 .silks .weaves{border-top:0}
 .silks .weaves details[open] summary{color:var(--claret);font-weight:500}
-/* The window clips the fixed wave and its glints inside the gold arch. */
+/* Keep the product clipped to the arch and layer the gold loops across its rim. */
 .silkArch::after{
   border:1px solid #b27a37;
   box-shadow:inset 0 0 10px #d39c4433;
@@ -168,7 +168,9 @@ body.newsOpen{overflow:hidden}
   }
 }
 .silkFiligree{
-  position:absolute;inset:0;width:100%;height:100%;pointer-events:none
+  position:absolute;left:var(--frame-inset);top:var(--frame-inset);
+  width:calc(100% - 2 * var(--frame-inset));height:calc(100% - 2 * var(--frame-inset));
+  z-index:1;overflow:visible;pointer-events:none
 }
 @media(prefers-reduced-motion:no-preference){
   .silkGlints{animation:shangFlash 1s linear 1s infinite}
@@ -177,7 +179,7 @@ body.newsOpen{overflow:hidden}
   0%,30%,100%{opacity:0}
   7%{opacity:1}
 }
-.silkLook figcaption{margin-top:24px}
+.silkLook figcaption{margin-top:55px}
 .shangNav:before{content:'';display:inline-block;width:21px;height:21px;margin-right:6px;background:url(plum-blossom.webp) 70% 11% / 340% auto no-repeat;vertical-align:middle;clip-path:circle(48%);transform:translateY(-2px)}
 #vacationAnnouncement .campaign{position:relative;isolation:isolate;overflow:hidden;background:radial-gradient(ellipse at top center,#8b3041,#61142c 75%)}
 .campaign:before,.campaign:after{content:'';position:absolute;z-index:-1;top:0;right:0;background:url(plum-blossom.webp) top right /contain no-repeat;width:19%;aspect-ratio:1;pointer-events:none}
@@ -191,7 +193,7 @@ body.newsOpen{overflow:hidden}
 #silkTitle{margin:0}
 .silks .ribbon{grid-row:3;grid-column:1/3;margin:16px 0 0}
 .silks .weaves{grid-row:4;margin-top:0}
-.silkLook figcaption{margin-top:15px}
+.silkLook figcaption{margin-top:33px}
 #vacationAnnouncement #vacationTitle{font-size:clamp(1.25rem,6.3vw,2.2rem)}
 .campaign:before,.campaign:after{width:15%}
 }

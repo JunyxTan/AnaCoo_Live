@@ -11,7 +11,7 @@
   function mount() {
     const sheet = document.createElement('link');
     sheet.rel = 'stylesheet';
-    sheet.href = 'assets/shang/style.css?v=trim14';
+    sheet.href = 'assets/shang/style.css?v=loop15';
     document.head.appendChild(sheet);
 
     document.querySelectorAll('.nav-links, #mobileMenu .wrap').forEach(nav => {
@@ -117,7 +117,8 @@
         <div class="silkWindow">
           <img class="dressPreview" src="assets/shang/cheongsam.webp" width="1086" height="1448" alt="Lilac floral silk cheongsam">
           <img class="others" src="assets/shang/shang-products.webp" width="1881" height="836" fetchpriority="high" alt="Burgundy embroidered Xiangyun silk waistcoat">
-          <svg class="silkFiligree" aria-hidden="true" focusable="false" viewBox="0 0 360 480" preserveAspectRatio="none" fill="none">
+        </div>
+        <svg class="silkFiligree" aria-hidden="true" focusable="false" viewBox="0 0 360 480" preserveAspectRatio="none" fill="none">
             <defs>
               <linearGradient id="shangWire" x1="0" x2="0" y1="0" y2="1">
                 <stop stop-color="#b88136"/><stop offset=".14" stop-color="#dfb568"/>
@@ -125,24 +126,31 @@
                 <stop offset=".65" stop-color="#b6792a"/><stop offset=".81" stop-color="#efc879"/>
                 <stop offset="1" stop-color="#b77d2c"/>
               </linearGradient>
-              <!-- The continuous curl touches the gold rim along the arch, both sides and the base. -->
+              <!-- A single fixed strand crosses the rim and winds back inside.
+                   Mirror from the crown to the tip of the centre bottom loop. -->
               <path id="shangHalfWave" d="
-                M180 1.39 C189.35 1.39 197.7 11.63 206.44 13.01
-                C215.18 14.39 226.3 7.2 235.19 10.09 C244.08 12.98 248.84 25.25 256.72 29.26
-                C264.61 33.28 277.41 29.82 284.98 35.32 C292.54 40.82 293.24 53.92 299.5 60.18
-                C305.76 66.43 318.99 67.06 324.49 74.62 C329.99 82.19 326.56 94.84 330.58 102.72
-                C334.6 110.61 346.97 115.25 349.86 124.14 C352.75 133.04 345.54 144 346.92 152.74
-                C348.3 161.48 358.6 169.69 358.6 179.04
-                C358.6 187.08 349 195.13 349 203.17 C349 211.21 358.6 219.26 358.6 227.3
-                C358.6 235.34 349 243.39 349 251.43 C349 259.47 358.6 267.52 358.6 275.56
-                C358.6 283.6 349 291.65 349 299.69 C349 307.73 358.6 315.78 358.6 323.82
-                C358.6 331.86 349 339.91 349 347.95 C349 355.99 358.6 364.04 358.6 372.08
-                C358.6 380.12 349 388.17 349 396.21 C349 404.25 358.6 412.3 358.6 420.34
-                C358.6 428.38 349 436.43 349 444.47 C349 452.51 358.6 460.56 358.6 468.6
-                A10 10 0 0 1 348.6 478.6 C340.57 478.6 332.54 469 324.51 469
-                C316.49 469 308.46 478.6 300.43 478.6 C292.4 478.6 284.37 469 276.34 469
-                C268.31 469 260.29 478.6 252.26 478.6 C244.23 478.6 236.2 469 228.17 469
-                C220.14 469 212.11 478.6 204.09 478.6 C196.06 478.6 188.03 469 180 469"/>
+                M180 10.5
+                C202 10.5 224.76 27.52 246.97 18.32
+                C270.49 8.58 278.84 -6.36 260.36 -14.01
+                C241.89 -21.67 237.23 -5.2 246.97 18.32
+                C258.88 47.07 312.93 101.12 341.68 113.03
+                C365.2 122.77 381.67 118.11 374.01 99.64
+                C366.36 81.16 351.42 89.51 341.68 113.03
+                C329.77 141.77 330 165 355 190
+                C373 208 390 210 390 190
+                C390 170 373 172 355 190
+                C334 211 337 282 355 300
+                C373 318 390 320 390 300
+                C390 280 373 282 355 300
+                C337 318 332 387 355 410
+                C373 428 390 430 390 410
+                C390 390 373 392 355 410
+                C338 427 348 438 338 451
+                C328 464 313 462 300 475
+                C282 493 280 510 300 510
+                C320 510 318 493 300 475
+                C277 452 200 455 180 475
+                C162 493 160 510 180 510"/>
               <g id="shangWave">
                 <use href="#shangHalfWave"/>
                 <use href="#shangHalfWave" transform="translate(360 0) scale(-1 1)"/>
@@ -159,19 +167,22 @@
                 <path d="M-11 0 0 -1.2 11 0 0 1.2Z" fill="white"/>
               </g>
             </defs>
-            <use href="#shangWave" stroke="url(#shangWire)" stroke-width="2"/>
+            <use href="#shangWave" stroke="url(#shangWire)" stroke-width="1.8"/>
             <g class="silkGlints" opacity="0">
               <use href="#shangWave" stroke="#fff" stroke-width=".95" opacity=".72"/>
-              <use href="#shangDiamond" transform="translate(60.5 60.18) scale(.72)"/>
-              <use href="#shangDiamond" transform="translate(299.5 60.18) scale(.72)"/>
-              <use href="#shangDiamond" transform="translate(11 203.17) scale(.72)"/>
-              <use href="#shangDiamond" transform="translate(349 203.17) scale(.72)"/>
-              <use href="#shangDiamond" transform="translate(11 396.21) scale(.72)"/>
-              <use href="#shangDiamond" transform="translate(349 396.21) scale(.72)"/>
-              <use href="#shangDiamond" transform="translate(180 469) scale(.72)"/>
+              <use href="#shangDiamond" transform="translate(246.97 18.32) scale(.72)"/>
+              <use href="#shangDiamond" transform="translate(341.68 113.03) scale(.72)"/>
+              <use href="#shangDiamond" transform="translate(355 190) scale(.72)"/>
+              <use href="#shangDiamond" transform="translate(355 410) scale(.72)"/>
+              <use href="#shangDiamond" transform="translate(300 475) scale(.72)"/>
+              <use href="#shangDiamond" transform="translate(113.03 18.32) scale(.72)"/>
+              <use href="#shangDiamond" transform="translate(18.32 113.03) scale(.72)"/>
+              <use href="#shangDiamond" transform="translate(5 190) scale(.72)"/>
+              <use href="#shangDiamond" transform="translate(5 410) scale(.72)"/>
+              <use href="#shangDiamond" transform="translate(60 475) scale(.72)"/>
+              <use href="#shangDiamond" transform="translate(180 475) scale(.72)"/>
             </g>
-          </svg>
-        </div>
+        </svg>
         </div><figcaption>
         <span class="visual-note" data-en="AI illustration" data-zh="AI 款式示意图" data-ms="Pratonton AI">AI illustration</span>
         <a href="https://www.instagram.com/reel/DEWbgCQvG3F/?lqvp=M2h5ZWJvbWRqZjdq" rel="noopener noreferrer" target="_blank"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="10"/>
