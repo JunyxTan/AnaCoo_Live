@@ -20,9 +20,9 @@
     function scatter() {
       glints.forEach((glint, i) => {
         offsets[i] = (offsets[i] + .25 + .5 * Math.random()) % 1;
-        const distance = (i + .12 + .76 * offsets[i]) * span;
+        const distance = (i + .23 + .54 * offsets[i]) * span;
         const {x, y} = rim.getPointAtLength(distance);
-        const scale = .62 + .26 * Math.random();
+        const scale = .23 + .16 * Math.random();
         glint.setAttribute('transform', 'translate('+x+' '+y+') scale('+scale+')');
       });
     }
@@ -167,7 +167,7 @@
             </g>
             <path d="M180 -25 193 -12 180 1 167 -12Z" stroke="url(#shangWire)" stroke-width="1.2"/>
             <g class="silkGlints" opacity="0">
-              ${'<use href="#shangDiamond"/>'.repeat(8)}
+              ${'<use href="#shangDiamond"/>'.repeat(56)}
             </g>
         </svg>
         </div><figcaption>
