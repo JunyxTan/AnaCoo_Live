@@ -8,27 +8,53 @@
     return day >= '2026-12-28' && day <= '2027-02-18';
   }
 
-  function placeGlints(trim) {
-    const rim = trim.querySelector('.silkRim');
+  function placeGlints(trim, getLook) {
     const group = trim.querySelector('.silkGlints');
     const glints = [...group.querySelectorAll('use')];
-    const span = rim.getTotalLength() / glints.length;
-    const offsets = glints.map(() => Math.random());
+    // Reuse the garment silhouettes in their original image coordinates.
+    const ctx = root.Path2D && document.createElement('canvas').getContext('2d');
+    const shapes = ctx && ['shangCheongsam', 'shangWaistcoat', 'shangJacket'].map(id =>
+      new Path2D(document.querySelector('#' + id + ' path').getAttribute('d'))
+    );
+    function coversGarment(look, x, y, depth) {
+      if (!ctx) return depth > 8;
+      const ratio = (look === 0 ? 1086 : 627) / 360;
+      const px = x * ratio + look * 627 - (look === 2 ? 18 : 0);
+      const py = y * ratio - (look === 2 ? 2 : 0);
+      ctx.lineWidth = 22 * ratio;
+      return ctx.isPointInPath(shapes[look], px, py) || ctx.isPointInStroke(shapes[look], px, py);
+    }
 
-    // Keep one glint per section of the rim. A fractional turn within
-    // each section guarantees a fresh spot with room between neighbours.
+    let previous = [];
     function scatter() {
+      const look = getLook();
+      const points = [];
+      const remaining = [17, 11, glints.length - 28];
+      for (let i = 0; i < 5000 && points.length < glints.length; i++) {
+        const x = Math.random() * 424 - 32;
+        const y = Math.random() * 530 - 32;
+        // Signed distance into the inner arch. The outer line is 8 units beyond it.
+        const depth = Math.min(480 - y, 180 - Math.hypot(x - 180, Math.min(0, y - 180)));
+        const zone = depth < -8 ? 0 : depth < 0 ? 1 : 2;
+        if (!remaining[zone] || depth < -32 || depth > 105) continue;
+        if (y < 5 && Math.abs(x - 180) < 26) continue;
+        if (zone === 2 && coversGarment(look, x, y, depth)) continue;
+        const distanceSq = p => (p.x - x) ** 2 + (p.y - y) ** 2;
+        if (points.some(p => distanceSq(p) < 100) || previous.some(p => distanceSq(p) < 36)) continue;
+        points.push({x, y});
+        remaining[zone]--;
+      }
+      previous = points;
       glints.forEach((glint, i) => {
-        offsets[i] = (offsets[i] + .25 + .5 * Math.random()) % 1;
-        const distance = (i + .23 + .54 * offsets[i]) * span;
-        const {x, y} = rim.getPointAtLength(distance);
+        const p = points[i];
         const scale = .23 + .16 * Math.random();
-        glint.setAttribute('transform', 'translate('+x+' '+y+') scale('+scale+')');
+        glint.setAttribute('transform', p ? 'translate('+p.x+' '+p.y+') scale('+scale+')' : 'scale(0)');
       });
     }
     scatter();
-    // The animation is fully transparent on both sides of this boundary.
+    // Change positions while the shimmer is fully transparent.
     group.addEventListener('animationiteration', scatter);
+    return scatter;
   }
 
   function mount() {
@@ -240,8 +266,12 @@
       { en:'Jade green Song brocade cape jacket', zh:'翡翠绿宋锦披肩外套', ms:'Jaket brokat Song hijau jed' }
     ];
     let look = Number(folds.find(el => el.open).dataset.look);
+    const scatter = placeGlints(document.querySelector('.silkTrim'), () => look);
     function switchProduct(n){
-      look=n;
+      if (n !== look) {
+        look = n;
+        scatter();
+      }
       const arch=document.querySelector('.silkArch'),img=arch.querySelector(n===0?'.dressPreview':'.others'),lang=document.documentElement.lang;
       arch.dataset.look=String(n);
       img.alt = descriptions[n][lang] || descriptions[n].en;
@@ -254,7 +284,6 @@
      folds.forEach(other=>{if(other!==el)other.open=false});
      switchProduct(Number(el.dataset.look));
     }));
-    placeGlints(document.querySelector('.silkTrim'));
     return () => switchProduct(look);
   }
 
