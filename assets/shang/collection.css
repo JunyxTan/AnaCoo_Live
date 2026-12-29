@@ -192,6 +192,6 @@ footer {font-size:14px}
 .photo img[data-view="06"] {translate:2.5% 0;rotate:-1deg}
 .photo img[data-view="07"] {translate:1.4% 0;rotate:1.3deg}
 .photo img[data-view="12"] {rotate:-.6deg}
-.photo img[data-view="15"],.photo img[data-view="19"],.photo img[data-view="33"],.photo img[data-view="40"] {rotate:-.6deg}
+.photo img[data-view="19"],.photo img[data-view="33"],.photo img[data-view="40"] {rotate:-.6deg}
 .photo img[data-view="18"],.photo img[data-view="23"],.photo img[data-view="32"],.photo img[data-view="38"],.photo img[data-view="44"],.photo img[data-view="48"] {rotate:.65deg}
 .photo img[data-view="41"],.photo img[data-view="47"] {rotate:-1deg;translate:-.7% 0}
