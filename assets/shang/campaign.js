@@ -8,10 +8,74 @@
     return day >= '2026-12-28' && day <= '2027-02-18';
   }
 
+  // Fit one unbroken strand to the frame. Each point has its own tangent,
+  // including on the rounded lower corners of the 360 by 480 viewBox.
+  function fitCurls(svg) {
+    const arch = Math.PI * 177, corner = Math.PI * 6;
+    const length = arch + 285 * 2 + corner * 2 + 330;
+    function along(s) {
+      if (s < arch) {
+        const a = Math.PI + s / 177;
+        return [180 + 177*Math.cos(a), 180 + 177*Math.sin(a), a];
+      }
+      s -= arch;
+      if (s < 285) return [357, 180+s, 0];
+      s -= 285;
+      if (s < corner) return [345+12*Math.cos(s/12), 465+12*Math.sin(s/12), s/12];
+      s -= corner;
+      if (s < 330) return [345-s, 477, Math.PI/2];
+      s -= 330;
+      if (s < corner) return [15-12*Math.sin(s/12), 465+12*Math.cos(s/12), Math.PI/2+s/12];
+      return [3, 465-(s-corner), Math.PI];
+    }
+    const strand = svg.querySelector('#shangWave');
+    const glints = svg.querySelectorAll('use[href="#shangDiamond"]');
+    let previous = 0;
+    function fit(width) {
+      if (!width) return;
+      const count = Math.round((length * width/360) / (6 + .024*width));
+      if (previous === count) return;
+      previous = count;
+      const pitch = length / count;
+      const nodes = Array.from({length:count}, (_,i) => {
+        // Small periodic variations in height, lean and spacing keep the
+        // same hand-drawn rhythm across the join and on repeat visits.
+        const t = i * 2*Math.PI / count;
+        const s = (i + .5 + .09*Math.sin(8*t) + .05*Math.sin(15*t)) * pitch;
+        const [x,y,a] = along(s);
+        const nx = Math.cos(a), ny = Math.sin(a);
+        const h = (.84 + .16*Math.sin(12*t) + .12*Math.cos(27*t)) * Math.min(21,pitch);
+        const lean = .28*Math.sin(5*t+.3) + .16*Math.cos(9*t);
+        const w = pitch * (.32 + .032*Math.sin(11*t));
+        const point = (u,v) => {
+          const side = u + v*lean;
+          return (x - side*ny + v*nx).toFixed(2)+' '+(y + side*nx + v*ny).toFixed(2);
+        };
+        return {point,h,w};
+      });
+      let d = 'M'+nodes[0].point(0,0);
+      nodes.forEach(({point,h,w}, i) => {
+        const next = nodes[(i+1)%count];
+        d += 'C'+point(w,h*.48)+' '+point(w,h)+' '+point(0,h);
+        d += 'C'+point(-w,h)+' '+point(-w,h*.48)+' '+point(0,0);
+        d += 'C'+point(w,-h*.48)+' '+next.point(-next.w,-next.h*.48)+' '+next.point(0,0);
+      });
+      strand.setAttribute('d', d+'Z');
+      glints.forEach((glint,i) => {
+        const node = nodes[Math.floor((i+.5)*count/glints.length)];
+        glint.setAttribute('transform', 'translate('+node.point(0,0)+') scale(.57)');
+      });
+    }
+    fit(svg.getBoundingClientRect().width);
+    if (root.ResizeObserver) {
+      new ResizeObserver(([entry]) => fit(entry.contentRect.width)).observe(svg);
+    }
+  }
+
   function mount() {
     const sheet = document.createElement('link');
     sheet.rel = 'stylesheet';
-    sheet.href = 'assets/shang/style.css?v=lace17';
+    sheet.href = 'assets/shang/style.css?v=flow18';
     document.head.appendChild(sheet);
 
     document.querySelectorAll('.nav-links, #mobileMenu .wrap').forEach(nav => {
@@ -126,38 +190,7 @@
                 <stop offset=".65" stop-color="#b6792a"/><stop offset=".81" stop-color="#e1b661"/>
                 <stop offset="1" stop-color="#b77d2c"/>
               </linearGradient>
-              <!-- Reflect the stationary strand at the centre. The two halves
-                   share one bottom loop for a continuous 49-curl border. -->
-              <path id="shangHalfWave" d="
-                M180 9 C185.4 9 188.97 9.77 195.43 3.67 C204.18 -4.59 204.06 -14.64 197.08 -15.25
-                C190.11 -15.86 188.24 -5.99 195.43 3.67 C202.61 13.34 215.75 15.65 225.81 9.03 C235.87 2.41 237.49 -7.51 230.73 -9.32
-                C223.97 -11.13 220.41 -1.73 225.81 9.03 C231.21 19.8 243.75 24.36 254.8 19.58 C265.86 14.81 269.18 5.32 262.83 2.36
-                C256.49 -0.59 251.36 8.05 254.8 19.58 C258.25 31.12 269.81 37.79 281.52 35.01 C293.24 32.23 298.16 23.46 292.42 19.45
-                C286.69 15.43 280.13 23.05 281.52 35.01 C282.91 46.97 293.14 55.55 305.16 54.84 C317.18 54.13 323.54 46.36 318.59 41.41
-                C313.64 36.46 305.87 42.82 305.16 54.84 C304.45 66.86 313.03 77.09 324.99 78.48 C336.95 79.87 344.57 73.31 340.55 67.58
-                C336.54 61.84 327.77 66.76 324.99 78.48 C322.21 90.19 328.88 101.75 340.42 105.2 C351.95 108.64 360.59 103.51 357.64 97.17
-                C354.68 90.82 345.19 94.14 340.42 105.2 C335.64 116.25 340.2 128.79 350.97 134.19 C361.73 139.59 371.13 136.03 369.32 129.27
-                C367.51 122.51 357.59 124.13 350.97 134.19 C344.35 144.25 346.66 157.39 356.33 164.57 C365.99 171.76 375.86 169.89 375.25 162.92
-                C374.64 155.94 364.59 155.82 356.33 164.57 C348.06 173.33 348 187 357 195 C366 203 376 202 376 195
-                C376 188 366 187 357 195 C348 203 348 218 357 226 C366 234 376 233 376 226
-                C376 219 366 218 357 226 C348 234 348 249 357 257 C366 265 376 264 376 257
-                C376 250 366 249 357 257 C348 265 348 280 357 288 C366 296 376 295 376 288
-                C376 281 366 280 357 288 C348 296 348 311 357 319 C366 327 376 326 376 319
-                C376 312 366 311 357 319 C348 327 348 342 357 350 C366 358 376 357 376 350
-                C376 343 366 342 357 350 C348 358 348 373 357 381 C366 389 376 388 376 381
-                C376 374 366 373 357 381 C348 389 348 404 357 412 C366 420 376 419 376 412
-                C376 405 366 404 357 412 C348 420 348 435 357 443 C366 451 376 450 376 443
-                C376 436 366 435 357 443 C350.93 448.4 353.52 465.89 354 474 C354.71 486.02 362.49 492.38 367.44 487.44
-                C372.38 482.49 366.02 474.71 354 474 C345.89 473.52 340.4 470.93 335 477 C327 486 328 496 335 496
-                C342 496 343 486 335 477 C327 468 312 468 304 477 C296 486 297 496 304 496
-                C311 496 312 486 304 477 C296 468 281 468 273 477 C265 486 266 496 273 496
-                C280 496 281 486 273 477 C265 468 250 468 242 477 C234 486 235 496 242 496
-                C249 496 250 486 242 477 C234 468 219 468 211 477 C203 486 204 496 211 496
-                C218 496 219 486 211 477 C203 468 188 468 180 477 C172 486 173 496 180 496"/>
-              <g id="shangWave">
-                <use href="#shangHalfWave"/>
-                <use href="#shangHalfWave" transform="translate(360 0) scale(-1 1)"/>
-              </g>
+              <path id="shangWave"/>
               <radialGradient id="shangHalo">
                 <stop stop-color="#fff"/><stop offset=".36" stop-color="#f5fcff" stop-opacity=".78"/>
                 <stop offset=".72" stop-color="#c9e8ff" stop-opacity=".32"/>
@@ -170,20 +203,10 @@
                 <path d="M-11 0 0 -1.2 11 0 0 1.2Z" fill="white"/>
               </g>
             </defs>
-            <use href="#shangWave" class="silkStrand" stroke="url(#shangWire)" stroke-width="1.35"/>
+            <use href="#shangWave" class="silkStrand" stroke="url(#shangWire)" stroke-width="1.2"/>
             <g class="silkGlints" opacity="0">
-              <use href="#shangWave" stroke="#fff" stroke-width=".65" opacity=".72"/>
-              <use href="#shangDiamond" transform="translate(254.8 19.58) scale(.61)"/>
-              <use href="#shangDiamond" transform="translate(340.42 105.2) scale(.61)"/>
-              <use href="#shangDiamond" transform="translate(357 226) scale(.61)"/>
-              <use href="#shangDiamond" transform="translate(357 412) scale(.61)"/>
-              <use href="#shangDiamond" transform="translate(304 477) scale(.61)"/>
-              <use href="#shangDiamond" transform="translate(105.2 19.58) scale(.61)"/>
-              <use href="#shangDiamond" transform="translate(19.58 105.2) scale(.61)"/>
-              <use href="#shangDiamond" transform="translate(3 226) scale(.61)"/>
-              <use href="#shangDiamond" transform="translate(3 412) scale(.61)"/>
-              <use href="#shangDiamond" transform="translate(56 477) scale(.61)"/>
-              <use href="#shangDiamond" transform="translate(180 477) scale(.61)"/>
+              <use href="#shangWave" stroke="#fff" stroke-width=".55" opacity=".72"/>
+              ${'<use href="#shangDiamond"/>'.repeat(11)}
             </g>
         </svg>
         </div><figcaption>
@@ -270,6 +293,7 @@
      folds.forEach(other=>{if(other!==el)other.open=false});
      switchProduct(Number(el.dataset.look));
     }));
+    fitCurls(document.querySelector('.silkFiligree'));
     return () => switchProduct(look);
   }
 
