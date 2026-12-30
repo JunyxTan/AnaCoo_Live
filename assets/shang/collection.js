@@ -22,10 +22,10 @@
   };
   // Display order runs from festive reds through cool shades to neutrals.
   const items = [
-    {"id": "sh62", "family": "red", "category": "cheongsam", "photos": ["62"], "name": ["Peony Cheongsam", "牡丹旗袍", "Cheongsam Peoni"], "colour": ["Ruby red", "宝石红", "Merah delima"]},
+    {"id": "sh72", "family": "red", "category": "cheongsam", "photos": ["72"], "name": ["Charcoal Rose Cheongsam", "墨玫瑰旗袍", "Cheongsam Mawar Kelabu"], "colour": ["Scarlet", "猩红色", "Merah terang"]},
     {"id": "sh53", "family": "red", "category": "cheongsam", "photos": ["53"], "name": ["Golden Blossom Cheongsam", "金花旗袍", "Cheongsam Bunga Emas"], "colour": ["Deep red", "深红色", "Merah tua"]},
     {"id": "sh75", "family": "red", "category": "cheongsam", "photos": ["75"], "name": ["Pearl Button Cheongsam", "珍珠扣绣花旗袍", "Cheongsam Butang Mutiara"], "colour": ["Crimson", "绯红色", "Merah tua"]},
-    {"id": "sh72", "family": "red", "category": "cheongsam", "photos": ["72"], "name": ["Charcoal Rose Cheongsam", "墨玫瑰旗袍", "Cheongsam Mawar Kelabu"], "colour": ["Scarlet", "猩红色", "Merah terang"]},
+    {"id": "sh62", "family": "red", "category": "cheongsam", "photos": ["62"], "name": ["Peony Cheongsam", "牡丹旗袍", "Cheongsam Peoni"], "colour": ["Ruby red", "宝石红", "Merah delima"]},
     {"id": "sh76", "family": "red", "category": "cheongsam", "photos": ["76"], "name": ["Tonal Floral Cheongsam", "暗花盘扣旗袍", "Cheongsam Bunga Senada"], "colour": ["Wine red", "酒红色", "Merah wain"]},
     {"id": "sh71", "family": "red", "category": "cheongsam", "photos": ["71"], "name": ["Flowering Branch Cheongsam", "繁花枝叶旗袍", "Cheongsam Ranting Berbunga"], "colour": ["Vermilion", "朱红色", "Merah jingga"]},
     {"id": "sh64", "family": "red", "category": "cheongsam", "photos": ["64"], "name": ["Festival Bloom Cheongsam", "锦花纹旗袍", "Cheongsam Bunga Perayaan"], "colour": ["Red & gold", "红金色", "Merah dan emas"]},
