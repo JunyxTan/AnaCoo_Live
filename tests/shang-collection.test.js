@@ -5,7 +5,7 @@ const path = require('node:path');
 const {items, languages, enquiry, categories, stockList, listedItems} = require('../assets/shang/collection.js');
 
 test('All garment references are distinct, translated and available locally', () => {
-  assert.equal(new Set(items.flatMap(item => item.photos)).size, 71);
+  assert.equal(new Set(items.flatMap(item => item.photos)).size, 78);
   assert.equal(new Set(items.map(item => item.id)).size, items.length);
   for (const item of items) {
     for (const photo of [...item.photos, item.photos[0] + '-small']) assert.ok(fs.existsSync(path.join(__dirname,'../assets/shang/looks',photo + '.png')));
@@ -141,7 +141,7 @@ test('Colour families group all pieces and combine with category, saved and stoc
   const groups = Object.keys(colours);
   const all = groups.flatMap(key => listedItems('all',new Set(),new Set(),key));
   assert.deepEqual(all,items);
-  assert.equal(all.length,56);
+  assert.equal(all.length,63);
   for (const family of groups) {
     assert.equal(colours[family].length,languages.length);
     assert.ok(items.some(item => item.family === family));
@@ -202,10 +202,11 @@ test('Losing pointer capture during a touch also exits the alternate photo', () 
 
 test('Single-photo styles have unique references and the correct category filters', () => {
   const newItems = items.filter(item => Number(item.id.slice(2)) >= 53);
-  assert.equal(newItems.length, 19);
+  assert.equal(newItems.length, 26);
   for (const item of newItems) assert.deepEqual(item.photos, [item.id.slice(2)]);
   const filter = key => listedItems(key, new Set(), new Set());
-  assert.equal(filter('cheongsam').length, 16);
+  assert.equal(filter('cheongsam').length, 22);
   assert.deepEqual(filter('dress').map(item => item.id), ['sh68', 'sh61']);
   assert.ok(filter('vest').some(item => item.id === 'sh58'));
+  assert.ok(filter('top').some(item => item.id === 'sh73'));
 });
