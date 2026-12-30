@@ -199,7 +199,7 @@
   let unavailable = new Set();
   let loadingStock = false;
   let lang = 'en';
-  let filter = 'all';
+  let filter = 'cheongsam';
   let colour = 'all';
   try {
     const pref = localStorage.getItem('anacoo-lang');
@@ -271,7 +271,8 @@
     $('#saved').setAttribute('aria-pressed',showingSaved);
     $('h1').innerHTML = showingSaved ? tr('Saved <i>pieces</i>','我的收藏','Koleksi <i>disimpan</i>') : tr('The <i>Festive</i> Edit','新春精选','Koleksi <i>Perayaan</i>');
     $('.intro p').textContent = reference() + ' ' + limited();
-    const filters = [['all',all()], ...Object.entries(categories).map(([key,names]) => [key,tr(...names)])];
+    const filters = Object.entries(categories).map(([key,names]) => [key,tr(...names)]);
+    filters.push(['all', all()]);
     $('nav').innerHTML = Array.from(filters, ([key,title]) =>
       `<button data-filter="${key}" aria-pressed="${key === filter}">${title}</button>`).join('');
     const choices = listedItems(filter, saved, unavailable);
