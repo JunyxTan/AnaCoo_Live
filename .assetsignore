@@ -2,3 +2,13 @@
 # Wrangler uploads everything under the assets directory (".") unless it is
 # listed here, so keep the app out of the deployed bundle.
 app/
+
+# Only deploy public assets from the repository root. Git packs can exceed
+# the upload limit and repository metadata should never be served.
+.git/
+.git/**
+.github/
+.wrangler/
+node_modules/
+tests/
+wrangler.jsonc
